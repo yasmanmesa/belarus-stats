@@ -6,152 +6,206 @@
   <title>Fast food · queue · análisis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1419; --bg2: #161d26; --panel: #1c2530; --ink: #e8eef5; --muted: #93a4b8;
-      --line: rgba(232, 238, 245, 0.12);
-      --ok: #3cbc8d; --ok-ink: #9aefd0;
-      --mid: #e0a23a; --mid-ink: #f5d28a;
-      --bad: #d16b5a; --bad-ink: #f0b0a4;
-      --blue: #5b8def; --blue-ink: #a9c4ff;
-      --shadow: 0 18px 40px rgba(0,0,0,.35); --radius: 16px;
+      --bg: #e8efe6; --bg-deep: #d5e0d2; --ink: #1a2418; --ink-soft: #4a5746;
+      --muted: var(--ink-soft);
+      --panel: rgba(255, 252, 247, 0.82); --panel-solid: #fffaf3;
+      --line: rgba(26, 36, 24, 0.12); --accent: #b42318;
+      --pine: #2f5d3a; --pine-deep: #1e3d26;
+      --ok: #166534; --ok-ink: #166534;
+      --mid: #9a3412; --mid-ink: #9a3412;
+      --bad: #b42318; --bad-ink: #b42318;
+      --blue: var(--pine); --blue-ink: var(--pine-deep);
+      --shadow: 0 18px 40px rgba(30, 61, 38, 0.08); --radius: 18px;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; color: var(--ink); font-family: "IBM Plex Sans", sans-serif;
+      margin: 0; min-height: 100vh; color: var(--ink); font-family: "Manrope", sans-serif;
       background:
-        radial-gradient(ellipse 70% 45% at 0% 0%, rgba(91,141,239,.22), transparent 55%),
-        radial-gradient(ellipse 50% 35% at 100% 0%, rgba(60,188,141,.12), transparent 50%),
-        linear-gradient(180deg, var(--bg), var(--bg2));
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(47, 93, 58, 0.18), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(180, 35, 24, 0.08), transparent 45%),
+        linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 100%);
     }
-    .wrap { width: min(920px, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 4.5rem; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    main { position: relative; width: min(820px, calc(100% - 2rem)); margin: 0 auto; padding: 3.5rem 0 4.5rem; }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 0.75rem 1.25rem; margin-bottom: 1.4rem;
+      gap: 0.75rem 1.25rem; margin-bottom: 1.5rem; animation: rise 0.7s ease both;
     }
-    .nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.15rem; font-size: 0.82rem; }
-    .nav a { color: var(--blue-ink); text-decoration: none; border-bottom: 1px solid rgba(91,141,239,.35); font-weight: 600; }
-    .nav a:hover { color: var(--ink); }
-    .nav .here { color: var(--muted); border: 0; font-weight: 500; }
+    .nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: 0.82rem; }
+    .nav a {
+      color: var(--pine-deep); font-weight: 600; text-decoration: none;
+      border-bottom: 1px solid rgba(47, 93, 58, 0.35);
+    }
+    .nav a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav .here { color: var(--ink-soft); font-weight: 500; border: 0; }
     .lang {
       display: inline-flex; padding: 0.2rem; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--panel); gap: 0.15rem;
+      border: 1px solid var(--line); background: var(--panel-solid); gap: 0.15rem;
     }
     .lang button {
       appearance: none; border: 0; background: transparent; cursor: pointer;
       padding: 0.35rem 0.65rem; border-radius: 999px;
       font-family: inherit; font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.04em; color: var(--muted);
+      letter-spacing: 0.04em; color: var(--ink-soft);
     }
-    .lang button:hover { color: var(--ink); }
-    .lang button[aria-pressed="true"] { background: var(--blue); color: #0f1419; }
-    .local {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-      color: var(--mid-ink); border: 1px solid rgba(224,162,58,.4);
-      padding: 0.3rem 0.6rem; border-radius: 999px;
-    }
+    .lang button:hover { color: var(--pine-deep); }
+    .lang button[aria-pressed="true"] { background: var(--pine-deep); color: #f7faf5; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 .8rem;
-      color: var(--blue); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 0.55rem; margin: 0 0 0.9rem;
+      color: var(--pine); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      animation: rise 0.7s ease 0.05s both;
     }
-    .eyebrow::before { content: ""; width: 1.2rem; height: 2px; background: var(--ok); }
+    .eyebrow::before { content: ""; width: 1.4rem; height: 2px; background: var(--accent); }
     h1 {
-      margin: 0 0 .55rem; font-family: "IBM Plex Serif", Georgia, serif;
-      font-size: clamp(1.9rem, 4.5vw, 2.6rem); line-height: 1.1;
+      margin: 0 0 0.65rem; font-family: "Literata", Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+      animation: rise 0.7s ease 0.1s both;
     }
-    .lede { margin: 0 0 1.4rem; max-width: 42rem; color: var(--muted); line-height: 1.55; }
-    .verdict { display: grid; grid-template-columns: 1.3fr 1fr; gap: .85rem; margin-bottom: 1.25rem; }
+    .lede {
+      margin: 0 0 1.5rem; max-width: 46rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.55;
+      animation: rise 0.7s ease 0.16s both;
+    }
+    .verdict {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.85rem; margin-bottom: 1.35rem;
+      animation: rise 0.7s ease 0.2s both;
+    }
     .card {
-      border: 1px solid var(--line); border-radius: var(--radius);
-      background: rgba(28,37,48,.9); box-shadow: var(--shadow); padding: 1.05rem 1.1rem;
+      border: 1px solid rgba(47, 93, 58, 0.22); border-radius: var(--radius);
+      background: var(--panel-solid); box-shadow: var(--shadow); padding: 1.15rem 1.2rem;
     }
-    .card h2 { margin: 0 0 .55rem; font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.15rem; }
-    .card p, .card li { color: var(--muted); font-size: .92rem; line-height: 1.5; }
-    .card ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+    .card h2 {
+      margin: 0 0 0.55rem; font-family: "Literata", Georgia, serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--pine-deep);
+    }
+    .card p, .card li { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5; }
+    .card ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .card li { margin-bottom: 0.35rem; }
     .score {
-      font-family: "IBM Plex Serif", Georgia, serif; font-size: 2.4rem; font-weight: 700;
-      color: var(--mid-ink); line-height: 1;
+      font-family: "Literata", Georgia, serif; font-size: 2.4rem; font-weight: 700;
+      color: var(--mid); line-height: 1;
     }
     .score span {
-      display: block; margin-top: .4rem; font-size: .8rem; font-weight: 600;
-      letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
-      font-family: "IBM Plex Sans", sans-serif;
+      display: block; margin-top: 0.4rem; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft);
+      font-family: "Manrope", sans-serif;
     }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem; margin-bottom: 1.25rem; }
-    .stat { padding: .85rem .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-    .stat strong { display: block; font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.35rem; }
-    .stat.ok strong { color: var(--ok-ink); }
-    .stat.mid strong { color: var(--mid-ink); }
-    .stat.bad strong { color: var(--bad-ink); }
-    .stat span { display: block; margin-top: .25rem; color: var(--muted); font-size: .75rem; line-height: 1.3; }
-    .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin-bottom: 1.35rem;
+      animation: rise 0.7s ease 0.24s both;
+    }
+    .stat {
+      padding: 0.85rem 0.9rem; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--panel); backdrop-filter: blur(8px); box-shadow: var(--shadow);
+    }
+    .stat strong {
+      display: block; font-family: "Literata", Georgia, serif; font-size: 1.25rem;
+      line-height: 1.15; color: var(--pine-deep);
+    }
+    .stat.ok strong { color: var(--ok); }
+    .stat.mid strong { color: var(--mid); }
+    .stat.bad strong { color: var(--bad); }
+    .stat span { display: block; margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.74rem; line-height: 1.35; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
     .filters button {
-      appearance: none; border: 1px solid var(--line); background: transparent; color: var(--muted);
-      cursor: pointer; font: inherit; font-size: .78rem; font-weight: 600;
-      padding: .4rem .8rem; border-radius: 999px;
+      appearance: none; border: 1px solid var(--line); background: var(--panel-solid); color: var(--ink-soft);
+      cursor: pointer; font: inherit; font-size: 0.78rem; font-weight: 600;
+      padding: 0.4rem 0.8rem; border-radius: 999px;
     }
-    .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .filters button:hover { color: var(--pine-deep); border-color: rgba(47, 93, 58, 0.35); }
+    .filters button[aria-pressed="true"] {
+      background: var(--pine-deep); color: #f7faf5; border-color: var(--pine-deep);
+    }
     .section {
-      margin-bottom: .85rem; border: 1px solid var(--line); border-radius: var(--radius);
-      background: rgba(28,37,48,.75); overflow: hidden;
+      margin-bottom: 0.85rem; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--panel-solid); box-shadow: var(--shadow); overflow: hidden;
+      animation: rise 0.7s ease both;
     }
     .section[hidden] { display: none; }
     .section-head {
       width: 100%; display: flex; justify-content: space-between; gap: 1rem;
-      padding: .95rem 1.05rem; border: 0; background: transparent; color: inherit;
+      padding: 1.05rem 1.15rem; border: 0; background: transparent; color: inherit;
       text-align: left; cursor: pointer; font: inherit;
     }
-    .section-head:hover { background: rgba(255,255,255,.03); }
-    .section-head h3 { margin: 0; font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.05rem; }
-    .section-meta { margin: .3rem 0 0; color: var(--muted); font-size: .78rem; }
-    .pills { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; }
-    .pill {
-      font-size: .65rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-      padding: .25rem .5rem; border-radius: 999px; border: 1px solid transparent;
+    .section-head:hover { background: rgba(47, 93, 58, 0.04); }
+    .section-head h3 {
+      margin: 0; font-family: "Literata", Georgia, serif; font-size: 1.15rem; font-weight: 500;
     }
-    .pill.ok { color: var(--ok-ink); background: rgba(60,188,141,.15); border-color: rgba(60,188,141,.35); }
-    .pill.outline { color: var(--mid-ink); background: rgba(224,162,58,.12); border-color: rgba(224,162,58,.35); }
-    .pill.empty { color: var(--bad-ink); background: rgba(209,107,90,.12); border-color: rgba(209,107,90,.35); }
-    .chev { color: var(--muted); margin-left: .25rem; }
+    .section-meta { margin: 0.3rem 0 0; color: var(--ink-soft); font-size: 0.78rem; }
+    .pills { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
+    .pill {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.25rem 0.5rem; border-radius: 999px; border: 1px solid transparent;
+    }
+    .pill.ok { color: var(--ok); background: rgba(22, 101, 52, 0.1); border-color: rgba(22, 101, 52, 0.28); }
+    .pill.outline { color: var(--mid); background: rgba(154, 52, 18, 0.08); border-color: rgba(154, 52, 18, 0.28); }
+    .pill.empty { color: var(--bad); background: rgba(180, 35, 24, 0.08); border-color: rgba(180, 35, 24, 0.28); }
+    .chev { color: var(--ink-soft); margin-left: 0.25rem; }
     .section.open .chev { transform: rotate(180deg); display: inline-block; }
-    .section-body { display: none; border-top: 1px solid var(--line); padding: .85rem 1.05rem 1.05rem; }
+    .section-body { display: none; border-top: 1px solid var(--line); padding: 0.95rem 1.15rem 1.15rem; }
     .section.open .section-body { display: block; }
     #cov-panel > .section-body { padding-top: 1rem; }
-    #cov-panel > .section-body > .section { margin-bottom: .65rem; background: rgba(15,20,25,.35); }
-    #cov-panel > .section-body > .section:last-of-type { margin-bottom: .85rem; }
-    .items { display: grid; gap: .45rem; }
+    #cov-panel > .section-body > .section {
+      margin-bottom: 0.65rem; background: rgba(232, 239, 230, 0.55); box-shadow: none;
+    }
+    #cov-panel > .section-body > .section:last-of-type { margin-bottom: 0.85rem; }
+    .items { display: grid; gap: 0.5rem; }
     .item {
-      display: grid; grid-template-columns: auto 1fr; gap: .65rem;
-      padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--line);
-      background: rgba(15,20,25,.45);
+      display: grid; grid-template-columns: auto 1fr; gap: 0.65rem;
+      padding: 0.75rem 0.85rem; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(232, 239, 230, 0.45);
     }
-    .badge { width: .6rem; height: .6rem; border-radius: 50%; margin-top: .35rem; }
-    .badge.ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(60,188,141,.2); }
-    .badge.outline { background: var(--mid); box-shadow: 0 0 0 3px rgba(224,162,58,.18); }
-    .badge.empty { background: var(--bad); box-shadow: 0 0 0 3px rgba(209,107,90,.18); }
-    .item-title { margin: 0; font-weight: 600; font-size: .93rem; }
-    .item-status { margin: .15rem 0 0; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-    .item-status.ok { color: var(--ok-ink); }
-    .item-status.outline { color: var(--mid-ink); }
-    .item-status.empty { color: var(--bad-ink); }
-    .item-body { margin: .4rem 0 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
-    .item-body ul { margin: .3rem 0 0; padding-left: 1.05rem; }
-    .funnel { display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem; margin: 1rem 0 1.4rem; }
-    .funnel .step { padding: .8rem; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
-    .funnel .n { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.2rem; font-weight: 700; }
-    .funnel .t { margin-top: .25rem; color: var(--muted); font-size: .75rem; line-height: 1.35; }
-    .funnel .step.warn .n { color: var(--mid-ink); }
-    .funnel .step.bad .n { color: var(--bad-ink); }
-    .funnel .step.ok .n { color: var(--ok-ink); }
-    .h-funnel { margin: 0 0 .55rem; font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.15rem; }
-    .funnel-intro { margin: 0 0 .75rem; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+    .badge { width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-top: 0.35rem; }
+    .badge.ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15); }
+    .badge.outline { background: var(--mid); box-shadow: 0 0 0 3px rgba(154, 52, 18, 0.15); }
+    .badge.empty { background: var(--bad); box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.15); }
+    .item-title { margin: 0; font-weight: 600; font-size: 0.93rem; }
+    .item-status {
+      margin: 0.15rem 0 0; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .item-status.ok { color: var(--ok); }
+    .item-status.outline { color: var(--mid); }
+    .item-status.empty { color: var(--bad); }
+    .item-body { margin: 0.4rem 0 0; color: var(--ink-soft); font-size: 0.86rem; line-height: 1.5; }
+    .item-body ul { margin: 0.3rem 0 0; padding-left: 1.05rem; }
+    .funnel {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem;
+      margin: 1rem 0 1.5rem; animation: rise 0.7s ease 0.28s both;
+    }
+    .funnel .step {
+      padding: 0.85rem 0.8rem; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--panel); backdrop-filter: blur(8px); box-shadow: var(--shadow);
+    }
+    .funnel .n { font-family: "Literata", Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--pine-deep); }
+    .funnel .t { margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.74rem; line-height: 1.35; }
+    .funnel .step.warn .n { color: var(--mid); }
+    .funnel .step.bad .n { color: var(--bad); }
+    .funnel .step.ok .n { color: var(--ok); }
+    .h-funnel {
+      margin: 0 0 0.45rem; font-family: "Literata", Georgia, serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--pine-deep);
+    }
+    .funnel-intro { margin: 0 0 0.75rem; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.45; }
     .legend {
-      margin-top: 1.5rem; padding: 1rem; border: 1px dashed var(--line); border-radius: var(--radius);
-      color: var(--muted); font-size: .84rem; line-height: 1.5;
+      margin-top: 1.25rem; padding: 0.9rem 1rem; border: 1px dashed rgba(47, 93, 58, 0.28);
+      border-radius: 12px; background: rgba(232, 239, 230, 0.45);
+      color: var(--ink-soft); font-size: 0.84rem; line-height: 1.5;
     }
-    .source { margin-top: .9rem; color: var(--muted); font-size: .78rem; }
-    .source a { color: var(--blue-ink); }
+    .source {
+      margin-top: 1.75rem; color: var(--ink-soft); font-size: 0.78rem; line-height: 1.5;
+      animation: rise 0.7s ease 0.4s both;
+    }
+    .source a { color: var(--pine-deep); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     @media (max-width: 720px) {
       .verdict, .stats, .funnel { grid-template-columns: 1fr 1fr; }
       .verdict .card:first-child { grid-column: 1 / -1; }
@@ -159,7 +213,7 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <main>
     <div class="topbar">
       <nav class="nav" aria-label="Nav">
         <a href="index.html" data-i18n="nav_jobs">Empleo</a>
@@ -167,13 +221,10 @@
         <a href="allsports.html" data-i18n="nav_allsports">Allsports</a>
         <span class="here" data-i18n="nav_here">Fast food · queue</span>
       </nav>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center">
-        <span class="local" data-i18n="local_badge">Solo localhost · no Vercel</span>
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
-          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
-          <button type="button" data-lang="ru" aria-pressed="false" title="Русский">RU</button>
-        </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false" title="Русский">RU</button>
       </div>
     </div>
 
@@ -265,14 +316,13 @@
     </section>
 
     <p class="source" data-i18n-html="source"></p>
-  </div>
+  </main>
 
   <script>
   const I18N = {
     es: {
       doc_title: "Fast food · queue · análisis",
       nav_jobs: "Empleo", nav_income: "Ingresos · 4 grupos", nav_allsports: "Allsports", nav_here: "Fast food · queue",
-      local_badge: "Solo localhost · no Vercel",
       eyebrow: "Propuesta · Nikita · Dic 2025",
       title: "App de cola / estado de pedido",
       lede: "Fast food sin pantalla de cola (shawarma, food trucks): el local crea el pedido en el teléfono, genera un enlace/QR, el cliente sigue Esperando → Preparando → Listo. Cobro: suscripción al local, prueba 30 días. Variante: pantalla de cola dentro de la app. Lo crítico: <strong style=\"color:var(--ink)\">¿hay clientes que paguen?</strong>",
@@ -317,7 +367,6 @@
     en: {
       doc_title: "Fast food · queue · analysis",
       nav_jobs: "Jobs", nav_income: "Income · 4 groups", nav_allsports: "Allsports", nav_here: "Fast food · queue",
-      local_badge: "Localhost only · not on Vercel",
       eyebrow: "Proposal · Nikita · Dec 2025",
       title: "Queue / order-status app",
       lede: "Fast food without a queue screen (shawarma, food trucks): the venue creates the order on a phone, generates a QR/link, the customer follows Waiting → Preparing → Ready. Revenue: venue subscription, 30-day trial. Variant: in-app queue display. The hard question: <strong style=\"color:var(--ink)\">will paying clients show up?</strong>",
@@ -362,7 +411,6 @@
     ru: {
       doc_title: "Fast food · очередь · разбор",
       nav_jobs: "Занятость", nav_income: "Доходы · 4 группы", nav_allsports: "Allsports", nav_here: "Fast food · очередь",
-      local_badge: "Только localhost · не на Vercel",
       eyebrow: "Предложение · Никита · дек 2025",
       title: "Приложение очереди / статуса заказа",
       lede: "Фастфуд без экрана очереди (шаурма, фудтраки): заведение создаёт заказ на телефоне, генерирует QR/ссылку, клиент видит Ожидание → Готовится → Готово. Монетизация: подписка для заведения, trial 30 дней. Вариант: табло очереди в приложении. Главный вопрос: <strong style=\"color:var(--ink)\">есть ли платящие клиенты?</strong>",
