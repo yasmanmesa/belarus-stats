@@ -1,0 +1,1043 @@
+{
+  "source": "Grodno food & drink inventory",
+  "pulled_note": "food_drink category + queue-fit heuristic from name/map tags",
+  "total_food_drink": 109,
+  "by_status": {
+    "pending": 103,
+    "verified": 5,
+    "rejected": 1
+  },
+  "queue_candidates": [
+    {
+      "name": "Big Jones",
+      "status": "pending",
+      "yandex": [
+        "Fast food",
+        "Restaurant",
+        "Cafe"
+      ],
+      "address": "Grodna, Budzionnaga Street, 37",
+      "has_ig": true,
+      "has_tg": true,
+      "fit": "high",
+      "fit_reason": "fast food / kebab / shawarma / street-style sin evidencia de pantalla"
+    },
+    {
+      "name": "Grill Kebab BBQ",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, Skidelskoe shosse, 20B",
+      "has_ig": false,
+      "has_tg": true,
+      "fit": "high",
+      "fit_reason": "fast food / kebab / shawarma / street-style sin evidencia de pantalla"
+    },
+    {
+      "name": "King Kong Waffles",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)",
+      "has_ig": false,
+      "has_tg": false,
+      "fit": "high",
+      "fit_reason": "fast food / kebab / shawarma / street-style sin evidencia de pantalla"
+    },
+    {
+      "name": "MC Doner",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)",
+      "has_ig": false,
+      "has_tg": true,
+      "fit": "high",
+      "fit_reason": "fast food / kebab / shawarma / street-style sin evidencia de pantalla"
+    },
+    {
+      "name": "Shaurma #1",
+      "status": "pending",
+      "yandex": [
+        "Fast food"
+      ],
+      "address": "Grodno, pr. Yanki Kupaly, 67A",
+      "has_ig": false,
+      "has_tg": true,
+      "fit": "high",
+      "fit_reason": "fast food / kebab / shawarma / street-style sin evidencia de pantalla"
+    },
+    {
+      "name": "Shaw-Books",
+      "status": "pending",
+      "yandex": [
+        "Fast food"
+      ],
+      "address": "Grodno, pl. Sovetskaya, 7",
+      "has_ig": true,
+      "has_tg": true,
+      "fit": "high",
+      "fit_reason": "fast food / kebab / shawarma / street-style sin evidencia de pantalla"
+    },
+    {
+      "name": "Shef-Kebab",
+      "status": "pending",
+      "yandex": [
+        "Fast food"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 7",
+      "has_ig": false,
+      "has_tg": true,
+      "fit": "high",
+      "fit_reason": "fast food / kebab / shawarma / street-style sin evidencia de pantalla"
+    },
+    {
+      "name": "Draniki",
+      "status": "verified",
+      "yandex": [
+        "Cafe",
+        "Fast food"
+      ],
+      "address": "Гродно, ул. Ожешко, 35А",
+      "has_ig": true,
+      "has_tg": true,
+      "fit": "high",
+      "fit_reason": "fast food / kebab / shawarma / street-style sin evidencia de pantalla"
+    },
+    {
+      "name": "Kitayskiy Dvorik",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Ozheshko, 27",
+      "has_ig": false,
+      "has_tg": false,
+      "fit": "medium",
+      "fit_reason": "comida con posible cola; verificar si ya tienen pantalla"
+    },
+    {
+      "name": "Terra Pizza",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)",
+      "has_ig": true,
+      "has_tg": true,
+      "fit": "medium",
+      "fit_reason": "comida con posible cola; verificar si ya tienen pantalla"
+    },
+    {
+      "name": "Trattoria Napoli",
+      "status": "pending",
+      "yandex": [
+        "Pizzeria"
+      ],
+      "address": "Grodno, ul. Bolshaya Troitskaya, 9",
+      "has_ig": true,
+      "has_tg": true,
+      "fit": "medium",
+      "fit_reason": "comida con posible cola; verificar si ya tienen pantalla"
+    }
+  ],
+  "all_food_drink": [
+    {
+      "name": "33 пингвина",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Andegraund",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, ul. Titova, 9"
+    },
+    {
+      "name": "Anfilada",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Antonova, 10"
+    },
+    {
+      "name": "Archidea",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Dzerzhinskogo, 2/1"
+    },
+    {
+      "name": "BBQ-bar Friday",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31"
+    },
+    {
+      "name": "Bakst",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Lenina, 13"
+    },
+    {
+      "name": "Barashka",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Kalyuchinskaya, 23"
+    },
+    {
+      "name": "Bardo",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, ul. Studencheskaya, 2"
+    },
+    {
+      "name": "Berloga",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, ul. Solomovoy, 137"
+    },
+    {
+      "name": "Big Jones",
+      "status": "pending",
+      "yandex": [
+        "Fast food",
+        "Restaurant",
+        "Cafe"
+      ],
+      "address": "Grodna, Budzionnaga Street, 37"
+    },
+    {
+      "name": "Bulka",
+      "status": "pending",
+      "yandex": [
+        "Bakery",
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Ozheshko, 22A"
+    },
+    {
+      "name": "Burger King",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Cafe 1128",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Bolshaya Troitskaya, 37"
+    },
+    {
+      "name": "Cafe Suzette",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31A"
+    },
+    {
+      "name": "Cafe Veras",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Maksima Gorkogo, 72"
+    },
+    {
+      "name": "Chaikoffsky Tea House",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, pr. Kosmonavtov, 6A"
+    },
+    {
+      "name": "Chaikoffsky Tea House",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Antonova, 1, pom. 2"
+    },
+    {
+      "name": "Chaikoffsky Tea House",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Kaliuchynskaja, 21, pom. 10"
+    },
+    {
+      "name": "Chaikoffsky Tea House",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Krasnoarmeyskaya, 7A"
+    },
+    {
+      "name": "Chaikoffsky Tea House",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Sovetskikh Pogranichnikov, 57"
+    },
+    {
+      "name": "Chaikoffsky Tea House",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Bolshaya Troitskaya, 47"
+    },
+    {
+      "name": "Chempi",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, ul. Antonova, 29"
+    },
+    {
+      "name": "Coffee Shop",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Mitropolita Filareta, 20"
+    },
+    {
+      "name": "Cofix",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Cuba",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, ul. Kalyuchinskaya, 12"
+    },
+    {
+      "name": "Deli",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Ozheshko, 33"
+    },
+    {
+      "name": "Duna",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31"
+    },
+    {
+      "name": "Food & Service",
+      "status": "pending",
+      "yandex": [
+        "Catering"
+      ],
+      "address": "Grodno, ul. Pestraka, 7"
+    },
+    {
+      "name": "GARAGE food&coffee",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, pr. Yanki Kupaly, 87"
+    },
+    {
+      "name": "GREEN",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Garadzenskaya Kavyarnya",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Karla Marksa, 3"
+    },
+    {
+      "name": "Gosti",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, Zamkovaya 3"
+    },
+    {
+      "name": "Granat",
+      "status": "pending",
+      "yandex": [
+        "Restobar"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31"
+    },
+    {
+      "name": "Grand Bistro",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 18"
+    },
+    {
+      "name": "Grill Kebab BBQ",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, Skidelskoe shosse, 20B"
+    },
+    {
+      "name": "Hotel Neman",
+      "status": "pending",
+      "yandex": [
+        "Hotel",
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Stefana Batoriya, 8"
+    },
+    {
+      "name": "Hotfix Coffee",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 29"
+    },
+    {
+      "name": "KFC",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Kakao Budennogo",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Budennogo, 28"
+    },
+    {
+      "name": "Kakao Sovetskaya",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 6"
+    },
+    {
+      "name": "Karchma",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 31"
+    },
+    {
+      "name": "Khinkalnya",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Uritskogo, 5"
+    },
+    {
+      "name": "Khinkalnya Triniti",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "King Kong Waffles",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Kitayskiy Dvorik",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Ozheshko, 27"
+    },
+    {
+      "name": "Korolevskaya Okhota",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Ozheshko, 3"
+    },
+    {
+      "name": "Krysha Mira",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, Sovetskaya 18"
+    },
+    {
+      "name": "Kultura Cafe",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 3"
+    },
+    {
+      "name": "Kvasovskiy Dvor",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Boldina, 16"
+    },
+    {
+      "name": "Lcoffee",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Dominikanskaya, 3"
+    },
+    {
+      "name": "Litviny",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, pr. Yanki Kupaly, 87"
+    },
+    {
+      "name": "MC Doner",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "MISTERIA",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 31"
+    },
+    {
+      "name": "Mak.by",
+      "status": "pending",
+      "yandex": [
+        "Fast food"
+      ],
+      "address": "Grodno, ul. Gornovykh, 9"
+    },
+    {
+      "name": "Marmo",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31"
+    },
+    {
+      "name": "Mesto",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, ul. Pestraka, 7"
+    },
+    {
+      "name": "Mr. Hops",
+      "status": "pending",
+      "yandex": [
+        "Pub"
+      ],
+      "address": "Grodno, ul. Zavodskaya, 14"
+    },
+    {
+      "name": "Muravyov",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, pl. Sovetskaya, 2"
+    },
+    {
+      "name": "Nash Delo",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Bolshaya Troitskaya, 37"
+    },
+    {
+      "name": "Nasha Kava",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, Zamkovaya 11"
+    },
+    {
+      "name": "Nashe Mesto",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, Darwin 24"
+    },
+    {
+      "name": "Nebo",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 18"
+    },
+    {
+      "name": "POKE bowl/ pad thai",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Pablo Restobar",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 13"
+    },
+    {
+      "name": "Paluba",
+      "status": "pending",
+      "yandex": [
+        "Cafe",
+        "Banquet hall"
+      ],
+      "address": "Grodno, ul. Dovatora, 4"
+    },
+    {
+      "name": "Panorama",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Mostovaya, 37"
+    },
+    {
+      "name": "Pelmennaya 1961",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 23"
+    },
+    {
+      "name": "Peshkov",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Maksima Gorkogo, 27"
+    },
+    {
+      "name": "Polyana City",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 25"
+    },
+    {
+      "name": "Probka Taproom",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, Schorsa 11A"
+    },
+    {
+      "name": "Prohodnaya",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31"
+    },
+    {
+      "name": "Prosta Kava",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, Zamkovy tupik 18"
+    },
+    {
+      "name": "Publika",
+      "status": "pending",
+      "yandex": [
+        "Bar"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31"
+    },
+    {
+      "name": "Punk Roll",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Bolshaya Troitskaya, 37"
+    },
+    {
+      "name": "Pyshki",
+      "status": "pending",
+      "yandex": [
+        "Cafe-bar"
+      ],
+      "address": "Grodno, ul. Vesiennaya, 1"
+    },
+    {
+      "name": "Raskosha",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, Sovetskaya 7"
+    },
+    {
+      "name": "Rodny Kut",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. 1 Maya, 28"
+    },
+    {
+      "name": "Rozmarin",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 10"
+    },
+    {
+      "name": "Sant Michele",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Podolnaya, 24"
+    },
+    {
+      "name": "Shaurma #1",
+      "status": "pending",
+      "yandex": [
+        "Fast food"
+      ],
+      "address": "Grodno, pr. Yanki Kupaly, 67A"
+    },
+    {
+      "name": "Shaw-Books",
+      "status": "pending",
+      "yandex": [
+        "Fast food"
+      ],
+      "address": "Grodno, pl. Sovetskaya, 7"
+    },
+    {
+      "name": "Shef-Kebab",
+      "status": "pending",
+      "yandex": [
+        "Fast food"
+      ],
+      "address": "Grodno, ul. Sovetskaya, 7"
+    },
+    {
+      "name": "Sherwood",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, ul. Podolnaya, 37"
+    },
+    {
+      "name": "Spadchyna",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Belusha, 43"
+    },
+    {
+      "name": "Sprava",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31"
+    },
+    {
+      "name": "Strong Black",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, Proletarskaya 4A"
+    },
+    {
+      "name": "Strong White",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Zamkovaya, 10"
+    },
+    {
+      "name": "Tachki",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Solomovoy, 211"
+    },
+    {
+      "name": "Templ",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. Mostovaya, 31"
+    },
+    {
+      "name": "Teplo",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Bolshaya Troitskaya, 37"
+    },
+    {
+      "name": "Terra Pizza",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "TokoTea",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Trattoria Napoli",
+      "status": "pending",
+      "yandex": [
+        "Pizzeria"
+      ],
+      "address": "Grodno, ul. Bolshaya Troitskaya, 9"
+    },
+    {
+      "name": "Troika",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, pr. Kletskova, 66A"
+    },
+    {
+      "name": "Turan",
+      "status": "pending",
+      "yandex": [
+        "Banquet hall",
+        "Restaurant",
+        "college"
+      ],
+      "address": "Grodno, pr. Kletskova, 15A"
+    },
+    {
+      "name": "U Grushi",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Uritskogo, 26"
+    },
+    {
+      "name": "Varka",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, ul. 1 Maya, 7"
+    },
+    {
+      "name": "Veranda",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Podolnaya, 37"
+    },
+    {
+      "name": "WakeCup",
+      "status": "pending",
+      "yandex": [
+        "Coffee shop"
+      ],
+      "address": "Grodno, Sovetskaya 1"
+    },
+    {
+      "name": "Zhemchuzhina",
+      "status": "pending",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, bul. Leninskogo Komsomola, 19"
+    },
+    {
+      "name": "Zolotoy Telenok",
+      "status": "pending",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Grodno, bul. Leninskogo Komsomola, 29A"
+    },
+    {
+      "name": "Лiтвiны",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "СушиWOK",
+      "status": "pending",
+      "yandex": [
+        "food_drink"
+      ],
+      "address": "Гродно, пр. Янки Купалы, 87 (ТРК Тринити)"
+    },
+    {
+      "name": "Atmosfera",
+      "status": "rejected",
+      "yandex": [
+        "Cafe"
+      ],
+      "address": "Grodno, ul. Ozheshko, 33"
+    },
+    {
+      "name": "5no",
+      "status": "verified",
+      "yandex": [
+        "Bar, pub"
+      ],
+      "address": "Гродно, ул. Большая Троицкая, 46"
+    },
+    {
+      "name": "Boboli",
+      "status": "verified",
+      "yandex": [
+        "Restaurant"
+      ],
+      "address": "Гродно, ул. Замковая, 10"
+    },
+    {
+      "name": "Djezva",
+      "status": "verified",
+      "yandex": [
+        "Coffee shop",
+        "Cafe"
+      ],
+      "address": "Гродно, ул. Советская, 5"
+    },
+    {
+      "name": "Draniki",
+      "status": "verified",
+      "yandex": [
+        "Cafe",
+        "Fast food"
+      ],
+      "address": "Гродно, ул. Ожешко, 35А"
+    },
+    {
+      "name": "Доппио",
+      "status": "verified",
+      "yandex": [
+        "Coffee shop",
+        "Cafe"
+      ],
+      "address": "Гродно, ул. Замковая, 12А"
+    }
+  ],
+  "fit_summary": {
+    "high": 8,
+    "medium": 3,
+    "low": 0,
+    "food_drink_total": 109,
+    "excluded_known_queue_ui": 2,
+    "note_es": "Excluye cadenas con interfaz de cola conocida públicamente (BK, Mak.by, etc.)."
+  },
+  "excluded_known_queue_ui": [
+    "Burger King",
+    "Mak.by"
+  ]
+}

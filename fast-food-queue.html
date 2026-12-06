@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fast food · queue · análisis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1419; --bg2: #161d26; --panel: #1c2530; --ink: #e8eef5; --muted: #93a4b8;
+      --line: rgba(232, 238, 245, 0.12);
+      --ok: #3cbc8d; --ok-ink: #9aefd0;
+      --mid: #e0a23a; --mid-ink: #f5d28a;
+      --bad: #d16b5a; --bad-ink: #f0b0a4;
+      --blue: #5b8def; --blue-ink: #a9c4ff;
+      --shadow: 0 18px 40px rgba(0,0,0,.35); --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); font-family: "IBM Plex Sans", sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 0% 0%, rgba(91,141,239,.22), transparent 55%),
+        radial-gradient(ellipse 50% 35% at 100% 0%, rgba(60,188,141,.12), transparent 50%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+    .wrap { width: min(920px, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 4.5rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem 1.25rem; margin-bottom: 1.4rem;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.15rem; font-size: 0.82rem; }
+    .nav a { color: var(--blue-ink); text-decoration: none; border-bottom: 1px solid rgba(91,141,239,.35); font-weight: 600; }
+    .nav a:hover { color: var(--ink); }
+    .nav .here { color: var(--muted); border: 0; font-weight: 500; }
+    .lang {
+      display: inline-flex; padding: 0.2rem; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--panel); gap: 0.15rem;
+    }
+    .lang button {
+      appearance: none; border: 0; background: transparent; cursor: pointer;
+      padding: 0.35rem 0.65rem; border-radius: 999px;
+      font-family: inherit; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.04em; color: var(--muted);
+    }
+    .lang button:hover { color: var(--ink); }
+    .lang button[aria-pressed="true"] { background: var(--blue); color: #0f1419; }
+    .local {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--mid-ink); border: 1px solid rgba(224,162,58,.4);
+      padding: 0.3rem 0.6rem; border-radius: 999px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 .8rem;
+      color: var(--blue); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 1.2rem; height: 2px; background: var(--ok); }
+    h1 {
+      margin: 0 0 .55rem; font-family: "IBM Plex Serif", Georgia, serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem); line-height: 1.1;
+    }
+    .lede { margin: 0 0 1.4rem; max-width: 42rem; color: var(--muted); line-height: 1.55; }
+    .verdict { display: grid; grid-template-columns: 1.3fr 1fr; gap: .85rem; margin-bottom: 1.25rem; }
+    .card {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: rgba(28,37,48,.9); box-shadow: var(--shadow); padding: 1.05rem 1.1rem;
+    }
+    .card h2 { margin: 0 0 .55rem; font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.15rem; }
+    .card p, .card li { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    .card ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+    .score {
+      font-family: "IBM Plex Serif", Georgia, serif; font-size: 2.4rem; font-weight: 700;
+      color: var(--mid-ink); line-height: 1;
+    }
+    .score span {
+      display: block; margin-top: .4rem; font-size: .8rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem; margin-bottom: 1.25rem; }
+    .stat { padding: .85rem .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .stat strong { display: block; font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.35rem; }
+    .stat.ok strong { color: var(--ok-ink); }
+    .stat.mid strong { color: var(--mid-ink); }
+    .stat.bad strong { color: var(--bad-ink); }
+    .stat span { display: block; margin-top: .25rem; color: var(--muted); font-size: .75rem; line-height: 1.3; }
+    .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+    .filters button {
+      appearance: none; border: 1px solid var(--line); background: transparent; color: var(--muted);
+      cursor: pointer; font: inherit; font-size: .78rem; font-weight: 600;
+      padding: .4rem .8rem; border-radius: 999px;
+    }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .section {
+      margin-bottom: .85rem; border: 1px solid var(--line); border-radius: var(--radius);
+      background: rgba(28,37,48,.75); overflow: hidden;
+    }
+    .section[hidden] { display: none; }
+    .section-head {
+      width: 100%; display: flex; justify-content: space-between; gap: 1rem;
+      padding: .95rem 1.05rem; border: 0; background: transparent; color: inherit;
+      text-align: left; cursor: pointer; font: inherit;
+    }
+    .section-head:hover { background: rgba(255,255,255,.03); }
+    .section-head h3 { margin: 0; font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.05rem; }
+    .section-meta { margin: .3rem 0 0; color: var(--muted); font-size: .78rem; }
+    .pills { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; }
+    .pill {
+      font-size: .65rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+      padding: .25rem .5rem; border-radius: 999px; border: 1px solid transparent;
+    }
+    .pill.ok { color: var(--ok-ink); background: rgba(60,188,141,.15); border-color: rgba(60,188,141,.35); }
+    .pill.outline { color: var(--mid-ink); background: rgba(224,162,58,.12); border-color: rgba(224,162,58,.35); }
+    .pill.empty { color: var(--bad-ink); background: rgba(209,107,90,.12); border-color: rgba(209,107,90,.35); }
+    .chev { color: var(--muted); margin-left: .25rem; }
+    .section.open .chev { transform: rotate(180deg); display: inline-block; }
+    .section-body { display: none; border-top: 1px solid var(--line); padding: .85rem 1.05rem 1.05rem; }
+    .section.open .section-body { display: block; }
+    #cov-panel > .section-body { padding-top: 1rem; }
+    #cov-panel > .section-body > .section { margin-bottom: .65rem; background: rgba(15,20,25,.35); }
+    #cov-panel > .section-body > .section:last-of-type { margin-bottom: .85rem; }
+    .items { display: grid; gap: .45rem; }
+    .item {
+      display: grid; grid-template-columns: auto 1fr; gap: .65rem;
+      padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(15,20,25,.45);
+    }
+    .badge { width: .6rem; height: .6rem; border-radius: 50%; margin-top: .35rem; }
+    .badge.ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(60,188,141,.2); }
+    .badge.outline { background: var(--mid); box-shadow: 0 0 0 3px rgba(224,162,58,.18); }
+    .badge.empty { background: var(--bad); box-shadow: 0 0 0 3px rgba(209,107,90,.18); }
+    .item-title { margin: 0; font-weight: 600; font-size: .93rem; }
+    .item-status { margin: .15rem 0 0; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .item-status.ok { color: var(--ok-ink); }
+    .item-status.outline { color: var(--mid-ink); }
+    .item-status.empty { color: var(--bad-ink); }
+    .item-body { margin: .4rem 0 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+    .item-body ul { margin: .3rem 0 0; padding-left: 1.05rem; }
+    .funnel { display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem; margin: 1rem 0 1.4rem; }
+    .funnel .step { padding: .8rem; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+    .funnel .n { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+    .funnel .t { margin-top: .25rem; color: var(--muted); font-size: .75rem; line-height: 1.35; }
+    .funnel .step.warn .n { color: var(--mid-ink); }
+    .funnel .step.bad .n { color: var(--bad-ink); }
+    .funnel .step.ok .n { color: var(--ok-ink); }
+    .h-funnel { margin: 0 0 .55rem; font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.15rem; }
+    .funnel-intro { margin: 0 0 .75rem; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+    .legend {
+      margin-top: 1.5rem; padding: 1rem; border: 1px dashed var(--line); border-radius: var(--radius);
+      color: var(--muted); font-size: .84rem; line-height: 1.5;
+    }
+    .source { margin-top: .9rem; color: var(--muted); font-size: .78rem; }
+    .source a { color: var(--blue-ink); }
+    @media (max-width: 720px) {
+      .verdict, .stats, .funnel { grid-template-columns: 1fr 1fr; }
+      .verdict .card:first-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="nav" aria-label="Nav">
+        <a href="index.html" data-i18n="nav_jobs">Empleo</a>
+        <a href="ingresos.html" data-i18n="nav_income">Ingresos · 4 grupos</a>
+        <a href="allsports.html" data-i18n="nav_allsports">Allsports</a>
+        <span class="here" data-i18n="nav_here">Fast food · queue</span>
+      </nav>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center">
+        <span class="local" data-i18n="local_badge">Solo localhost · no Vercel</span>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" data-lang="ru" aria-pressed="false" title="Русский">RU</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="eyebrow" data-i18n="eyebrow">Propuesta · Nikita · Dic 2025</p>
+    <h1 data-i18n="title">App de cola / estado de pedido</h1>
+    <p class="lede" data-i18n-html="lede"></p>
+
+    <div class="verdict">
+      <div class="card">
+        <h2 data-i18n="verdict_h">Veredicto preliminar (clientes)</h2>
+        <p data-i18n-html="verdict_p"></p>
+        <ul>
+          <li data-i18n-html="verdict_li1"></li>
+          <li data-i18n-html="verdict_li2"></li>
+          <li data-i18n-html="verdict_li3"></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="score">5 / 10<span data-i18n="score_sub">Potencial de clientes pagadores · hipótesis</span></div>
+        <p style="margin:.85rem 0 0" data-i18n-html="score_note"></p>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <h2 class="h-funnel" data-i18n="funnel_h">Embudo de mercado (hipótesis)</h2>
+    <p class="funnel-intro" data-i18n-html="funnel_intro"></p>
+    <div class="funnel">
+      <div class="step warn"><div class="n" data-i18n="f1_n">? locales</div><div class="t" data-i18n="f1_t"></div></div>
+      <div class="step warn"><div class="n" data-i18n="f2_n">~8 high</div><div class="t" data-i18n="f2_t"></div></div>
+      <div class="step bad"><div class="n" data-i18n="f3_n">? pagan</div><div class="t" data-i18n="f3_t"></div></div>
+      <div class="step ok"><div class="n" data-i18n="f4_n">MVP</div><div class="t" data-i18n="f4_t"></div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.25rem">
+      <h2 data-i18n="bridge_h">Puente con belarus-stats</h2>
+      <ul>
+        <li data-i18n-html="bridge_li1"></li>
+        <li data-i18n-html="bridge_li2"></li>
+        <li data-i18n-html="bridge_li3"></li>
+        <li data-i18n-html="bridge_li4"></li>
+      </ul>
+    </div>
+
+    <section class="section" id="ez-panel" data-sec="locales">
+      <button type="button" class="section-head" id="ez-head" aria-expanded="false">
+        <div>
+          <h3 data-i18n="ez_h">Locales Grodno · comida</h3>
+          <p class="section-meta" id="ez-meta" data-i18n="ez_meta">Inventario local · candidatos a cola</p>
+        </div>
+        <div class="pills" id="ez-pills">
+          <span class="chev">▾</span>
+        </div>
+      </button>
+      <div class="section-body">
+        <p class="funnel-intro" data-i18n-html="ez_intro" style="margin:0 0 .85rem"></p>
+        <div class="stats" id="ez-stats" style="margin-bottom:.85rem"></div>
+        <div class="filters" id="ez-filters" style="margin-bottom:.75rem">
+          <button type="button" data-ez="all" aria-pressed="true" data-i18n="ez_all">Todos candidatos</button>
+          <button type="button" data-ez="high" aria-pressed="false" data-i18n="ez_high">High fit</button>
+          <button type="button" data-ez="medium" aria-pressed="false" data-i18n="ez_med">Medium</button>
+          <button type="button" data-ez="low" aria-pressed="false" data-i18n="ez_low">Low (cadenas)</button>
+        </div>
+        <div class="items" id="ez-list"></div>
+        <p class="funnel-intro" style="margin:.85rem 0 0" data-i18n-html="ez_caveat"></p>
+      </div>
+    </section>
+
+    <section class="section" id="cov-panel" data-sec="cobertura">
+      <button type="button" class="section-head" id="cov-head" aria-expanded="false">
+        <div>
+          <h3 data-i18n="cov_h">Análisis · cobertura</h3>
+          <p class="section-meta" id="cov-meta" data-i18n="cov_meta">Checklist · definido / esquema / falta</p>
+        </div>
+        <div class="pills" id="cov-pills">
+          <span class="chev">▾</span>
+        </div>
+      </button>
+      <div class="section-body">
+        <div class="filters" id="status-filters" role="group" aria-label="Filter by status">
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="filter_all">Todo</button>
+          <button type="button" data-filter="ok" aria-pressed="false" data-i18n="filter_ok">Definido</button>
+          <button type="button" data-filter="outline" aria-pressed="false" data-i18n="filter_outline">Solo esquema</button>
+          <button type="button" data-filter="empty" aria-pressed="false" data-i18n="filter_empty">Falta</button>
+        </div>
+        <div id="sections"></div>
+        <div class="legend" data-i18n-html="legend"></div>
+      </div>
+    </section>
+
+    <p class="source" data-i18n-html="source"></p>
+  </div>
+
+  <script>
+  const I18N = {
+    es: {
+      doc_title: "Fast food · queue · análisis",
+      nav_jobs: "Empleo", nav_income: "Ingresos · 4 grupos", nav_allsports: "Allsports", nav_here: "Fast food · queue",
+      local_badge: "Solo localhost · no Vercel",
+      eyebrow: "Propuesta · Nikita · Dic 2025",
+      title: "App de cola / estado de pedido",
+      lede: "Fast food sin pantalla de cola (shawarma, food trucks): el local crea el pedido en el teléfono, genera un enlace/QR, el cliente sigue Esperando → Preparando → Listo. Cobro: suscripción al local, prueba 30 días. Variante: pantalla de cola dentro de la app. Lo crítico: <strong style=\"color:var(--ink)\">¿hay clientes que paguen?</strong>",
+      verdict_h: "Veredicto preliminar (clientes)",
+      verdict_p: "El problema es real y el MVP es barato, pero en Belarús <strong style=\"color:var(--ink)\">la cola electrónica ya la venden iiko / Quick Resto / Poster</strong>. El hueco sería “sin POS caro” para micro-locales — justo quienes más dudan en pagar. Sin validación de precio en campo, el potencial B2B sigue débil.",
+      verdict_li1: "Demanda de <em>usuario final</em> ≠ demanda de <em>local que paga</em>.",
+      verdict_li2: "Trial 30 días ayuda a probar, no garantiza conversión.",
+      verdict_li3: "Sin conteo de locales aptos + precio que acepten, el TAM es especulación.",
+      score_sub: "Potencial de clientes pagadores · hipótesis",
+      score_note: "5/10 con inventario local de candidatos. Sube más si 3–5 high-fit pagan tras trial. Baja si: “está bien pero usamos papel / Telegram”.",
+      stat_ok: "Definidos", stat_outline: "Solo esquema", stat_empty: "Faltan",
+      stat_pct: "Contenido definido · {n} ítems",
+      funnel_h: "Embudo de mercado (hipótesis)",
+      funnel_intro: "Cifras redondas para razonar; las marcadas en ámbar/rojo <strong style=\"color:var(--ink)\">no están medidas</strong> — hay que validarlas. Contexto belarus-stats: servicios = 59,46% del empleo; el comprador B2B no es el hogar medio, pero la capacidad de pagar SaaS de un micro-negocio de comida rápida suele estar cerca de dueños en tramos medios/altos (~2 050–3 140 BYN/hogar), no del 30% de bajos ingresos.",
+      f1_n: "109+", f1_t: "Food & Drink inventariados en Grodno — proxy local, no TAM nacional",
+      f2_n: "~8 high", f2_t: "SAM heurístico Grodno: fast food / kebab / shawarma / street-style sin cadena",
+      f3_n: "? pagan", f3_t: "SOM: locales que pagan suscripción tras trial (sigue desconocido)",
+      f4_n: "MVP", f4_t: "Definido: pedido + QR/link + 3 estados (+ reviews opc. / pantalla de cola)",
+      ez_h: "Locales Grodno · comida",
+      ez_meta: "Inventario local · candidatos a cola",
+      ez_meta_counts: "{food} Food & Drink · {cand} candidatos · {high} high",
+      ez_intro: "Inventario local de comida/bebida en Grodno. Sirve para SAM y outreach — <strong style=\"color:var(--ink)\">no prueba que paguen</strong>.",
+      ez_all: "Todos candidatos", ez_high: "High fit", ez_med: "Medium", ez_low: "Low (cadenas)",
+      ez_stat_food: "Food & Drink inventariados", ez_stat_cand: "Candidatos cola", ez_stat_high: "High fit", ez_stat_ver: "Verificados",
+      ez_caveat: "High fit = mejor match a la propuesta (sin pantalla típica). Cadenas con cola digital conocida (p. ej. BK, Mak.by) ya están fuera de la lista. Pendiente: visitar y preguntar precio.",
+      ez_fit_high: "High fit", ez_fit_medium: "Medium", ez_fit_low: "Low",
+      ez_empty: "No hay locales en este filtro.",
+      bridge_h: "Puente con belarus-stats",
+      bridge_li1: "<strong style=\"color:var(--ink)\">Empleo:</strong> 59,46% servicios — hay masa de actividad en servicios, pero no es un censo de locales de comida.",
+      bridge_li2: "<strong style=\"color:var(--ink)\">Oficios hotelería/cocina</strong> en el árbol de empleo = señal de sector, no de número de puntos de venta.",
+      bridge_li3: "<strong style=\"color:var(--ink)\">Ingresos hogares:</strong> 70% población en bajos+medios (~1 290–2 050 BYN/hogar). Eso frena <em>precio al consumidor</em>; aquí el pago es B2B, pero dueños de micro-locales también son sensibles al precio de una suscripción mensual.",
+      bridge_li4: "<strong style=\"color:var(--ink)\">Allsports:</strong> otro caso B2B en Belarús — sin canal de venta a empresas, la app no se vende sola.",
+      filter_all: "Todo", filter_ok: "Definido", filter_outline: "Solo esquema", filter_empty: "Falta",
+      status_ok: "Definido", status_outline: "Solo esquema", status_empty: "Falta",
+      meta: "{note} · {ok} def. · {outline} esquema · {empty} faltan",
+      cov_h: "Análisis · cobertura",
+      cov_meta: "Checklist · definido / esquema / falta",
+      cov_meta_counts: "{ok} definidos · {outline} esquema · {empty} faltan · {n} ítems",
+      legend: "<strong style=\"color:var(--ink)\">Verde</strong> — ya definido en la propuesta de Nikita / tu respuesta.<br /><strong style=\"color:var(--ink)\">Ámbar</strong> — mencionado o razonado, sin dato duro.<br /><strong style=\"color:var(--ink)\">Rojo</strong> — falta para decidir si hay negocio (sobre todo clientes y precio).",
+      source: "Fuentes de contexto: <a href=\"ingresos.html\">ingresos · 4 grupos</a>, <a href=\"index.html\">empleo Belarús</a>. Propuesta: chat con Nikita (Dic 2025).",
+    },
+    en: {
+      doc_title: "Fast food · queue · analysis",
+      nav_jobs: "Jobs", nav_income: "Income · 4 groups", nav_allsports: "Allsports", nav_here: "Fast food · queue",
+      local_badge: "Localhost only · not on Vercel",
+      eyebrow: "Proposal · Nikita · Dec 2025",
+      title: "Queue / order-status app",
+      lede: "Fast food without a queue screen (shawarma, food trucks): the venue creates the order on a phone, generates a QR/link, the customer follows Waiting → Preparing → Ready. Revenue: venue subscription, 30-day trial. Variant: in-app queue display. The hard question: <strong style=\"color:var(--ink)\">will paying clients show up?</strong>",
+      verdict_h: "Preliminary verdict (customers)",
+      verdict_p: "The problem is real and the MVP is cheap, but in Belarus <strong style=\"color:var(--ink)\">electronic queues are already sold by iiko / Quick Resto / Poster</strong>. The gap would be “no expensive POS” for micro-venues — exactly who hesitate most to pay. Without field price validation, B2B potential stays weak.",
+      verdict_li1: "End-user demand ≠ demand from a <em>venue that pays</em>.",
+      verdict_li2: "A 30-day trial helps test; it does not guarantee conversion.",
+      verdict_li3: "Without a count of fit venues + accepted price, TAM is speculation.",
+      score_sub: "Paying-customer potential · hypothesis",
+      score_note: "5/10 with a local candidate inventory. Goes higher if 3–5 high-fit venues pay after trial. Goes down if: “nice, but we use paper / Telegram”.",
+      stat_ok: "Defined", stat_outline: "Outline only", stat_empty: "Missing",
+      stat_pct: "Content defined · {n} items",
+      funnel_h: "Market funnel (hypothesis)",
+      funnel_intro: "Round numbers for reasoning; amber/red ones are <strong style=\"color:var(--ink)\">unmeasured</strong> — validate them. belarus-stats context: services = 59.46% of employment; the B2B buyer is not the average household, but SaaS affordability for a micro fast-food shop often tracks middle/high owners (~2,050–3,140 BYN/household), not the 30% low-income group.",
+      f1_n: "109+", f1_t: "Food & Drink venues inventoried in Grodno — local proxy, not national TAM",
+      f2_n: "~8 high", f2_t: "Heuristic Grodno SAM: fast food / kebab / shawarma / street-style, non-chain",
+      f3_n: "? pay", f3_t: "SOM: venues that pay after trial (still unknown)",
+      f4_n: "MVP", f4_t: "Defined: order + QR/link + 3 statuses (+ optional reviews / queue display)",
+      ez_h: "Grodno venues · food",
+      ez_meta: "Local inventory · queue candidates",
+      ez_meta_counts: "{food} Food & Drink · {cand} candidates · {high} high",
+      ez_intro: "Local food & drink inventory in Grodno. Useful for SAM and outreach — <strong style=\"color:var(--ink)\">does not prove they will pay</strong>.",
+      ez_all: "All candidates", ez_high: "High fit", ez_med: "Medium", ez_low: "Low (chains)",
+      ez_stat_food: "Food & Drink inventoried", ez_stat_cand: "Queue candidates", ez_stat_high: "High fit", ez_stat_ver: "Verified",
+      ez_caveat: "High fit = best match to the proposal (no typical queue screen). Chains with a known digital queue (e.g. BK, Mak.by) are already excluded. Still need: visit and ask price.",
+      ez_fit_high: "High fit", ez_fit_medium: "Medium", ez_fit_low: "Low",
+      ez_empty: "No venues in this filter.",
+      bridge_h: "Bridge to belarus-stats",
+      bridge_li1: "<strong style=\"color:var(--ink)\">Jobs:</strong> 59.46% services — lots of service activity, not a census of food venues.",
+      bridge_li2: "<strong style=\"color:var(--ink)\">Hospitality/kitchen occupations</strong> in the employment tree = sector signal, not outlet count.",
+      bridge_li3: "<strong style=\"color:var(--ink)\">Household income:</strong> 70% of population in low+middle (~1,290–2,050 BYN/household). That constrains <em>consumer</em> pricing; here payment is B2B, but micro-venue owners are still subscription-sensitive.",
+      bridge_li4: "<strong style=\"color:var(--ink)\">Allsports:</strong> another Belarus B2B case — without a sales channel to businesses, the app does not sell itself.",
+      filter_all: "All", filter_ok: "Defined", filter_outline: "Outline only", filter_empty: "Missing",
+      status_ok: "Defined", status_outline: "Outline only", status_empty: "Missing",
+      meta: "{note} · {ok} def. · {outline} outline · {empty} missing",
+      cov_h: "Analysis · coverage",
+      cov_meta: "Checklist · defined / outline / missing",
+      cov_meta_counts: "{ok} defined · {outline} outline · {empty} missing · {n} items",
+      legend: "<strong style=\"color:var(--ink)\">Green</strong> — already defined in Nikita’s proposal / your reply.<br /><strong style=\"color:var(--ink)\">Amber</strong> — mentioned or reasoned, no hard data.<br /><strong style=\"color:var(--ink)\">Red</strong> — missing to decide if there is a business (esp. customers and price).",
+      source: "Context sources: <a href=\"ingresos.html\">income · 4 groups</a>, <a href=\"index.html\">Belarus jobs</a>. Proposal: chat with Nikita (Dec 2025).",
+    },
+    ru: {
+      doc_title: "Fast food · очередь · разбор",
+      nav_jobs: "Занятость", nav_income: "Доходы · 4 группы", nav_allsports: "Allsports", nav_here: "Fast food · очередь",
+      local_badge: "Только localhost · не на Vercel",
+      eyebrow: "Предложение · Никита · дек 2025",
+      title: "Приложение очереди / статуса заказа",
+      lede: "Фастфуд без экрана очереди (шаурма, фудтраки): заведение создаёт заказ на телефоне, генерирует QR/ссылку, клиент видит Ожидание → Готовится → Готово. Монетизация: подписка для заведения, trial 30 дней. Вариант: табло очереди в приложении. Главный вопрос: <strong style=\"color:var(--ink)\">есть ли платящие клиенты?</strong>",
+      verdict_h: "Предварительный вердикт (клиенты)",
+      verdict_p: "Проблема реальная и MVP дешёвый, но в Беларуси <strong style=\"color:var(--ink)\">электронную очередь уже продают iiko / Quick Resto / Poster</strong>. Ниша — «без дорогого POS» для микро-точек — как раз те, кто хуже платит. Без полевой проверки цены B2B-потенциал слабый.",
+      verdict_li1: "Спрос <em>конечного пользователя</em> ≠ спрос <em>заведения, которое платит</em>.",
+      verdict_li2: "Trial 30 дней помогает проверить, но не гарантирует конверсию.",
+      verdict_li3: "Без числа подходящих точек + цены, которую примут, TAM — спекуляция.",
+      score_sub: "Потенциал платящих клиентов · гипотеза",
+      score_note: "5/10 с локальным инвентарём кандидатов. Выше, если 3–5 high-fit платят после trial. Падает, если: «нормально, но у нас бумага / Telegram».",
+      stat_ok: "Определено", stat_outline: "Только схема", stat_empty: "Нет",
+      stat_pct: "Контент определён · {n} пунктов",
+      funnel_h: "Воронка рынка (гипотеза)",
+      funnel_intro: "Круглые цифры для рассуждения; янтарные/красные <strong style=\"color:var(--ink)\">не измерены</strong> — их надо проверить. Контекст belarus-stats: услуги = 59,46% занятости; B2B-покупатель — не средний домохозяйство, но платёжеспособность микро-фастфуда ближе к владельцам средних/высоких доходов (~2 050–3 140 BYN/домохозяйство), а не к 30% низких доходов.",
+      f1_n: "109+", f1_t: "Food & Drink, учтённые в Гродно — локальный proxy, не национальный TAM",
+      f2_n: "~8 high", f2_t: "Эвристический SAM Гродно: фастфуд / кебаб / шаурма / street-style без сетей",
+      f3_n: "? платят", f3_t: "SOM: точки, которые платят после trial (всё ещё неизвестно)",
+      f4_n: "MVP", f4_t: "Определено: заказ + QR/ссылка + 3 статуса (+ отзывы опц. / табло очереди)",
+      ez_h: "Точки Гродно · еда",
+      ez_meta: "Локальный инвентарь · кандидаты очереди",
+      ez_meta_counts: "{food} Food & Drink · {cand} кандидатов · {high} high",
+      ez_intro: "Локальный инвентарь еды/напитков в Гродно. Полезно для SAM и outreach — <strong style=\"color:var(--ink)\">не доказывает, что заплатят</strong>.",
+      ez_all: "Все кандидаты", ez_high: "High fit", ez_med: "Medium", ez_low: "Low (сети)",
+      ez_stat_food: "Food & Drink учтено", ez_stat_cand: "Кандидаты очереди", ez_stat_high: "High fit", ez_stat_ver: "Проверено",
+      ez_caveat: "High fit = лучшее совпадение с предложением (без типичного экрана). Сети с известной цифровой очередью (напр. BK, Mak.by) уже исключены. Осталось: визит и вопрос о цене.",
+      ez_fit_high: "High fit", ez_fit_medium: "Medium", ez_fit_low: "Low",
+      ez_empty: "Нет точек в этом фильтре.",
+      bridge_h: "Связь с belarus-stats",
+      bridge_li1: "<strong style=\"color:var(--ink)\">Занятость:</strong> 59,46% услуги — много сервисной активности, но это не перепись точек питания.",
+      bridge_li2: "<strong style=\"color:var(--ink)\">Профессии гостиницы/кухни</strong> в дереве занятости = сигнал сектора, не число точек продаж.",
+      bridge_li3: "<strong style=\"color:var(--ink)\">Доходы домохозяйств:</strong> 70% населения в низких+средних (~1 290–2 050 BYN/домохозяйство). Это давит на <em>потребительскую</em> цену; здесь оплата B2B, но владельцы микро-точек тоже чувствительны к ежемесячной подписке.",
+      bridge_li4: "<strong style=\"color:var(--ink)\">Allsports:</strong> ещё один B2B-кейс в Беларуси — без канала продаж в бизнес приложение само не продаётся.",
+      filter_all: "Всё", filter_ok: "Определено", filter_outline: "Только схема", filter_empty: "Нет",
+      status_ok: "Определено", status_outline: "Только схема", status_empty: "Нет",
+      meta: "{note} · {ok} опр. · {outline} схема · {empty} нет",
+      cov_h: "Анализ · покрытие",
+      cov_meta: "Чеклист · определено / схема / нет",
+      cov_meta_counts: "{ok} определено · {outline} схема · {empty} нет · {n} пунктов",
+      legend: "<strong style=\"color:var(--ink)\">Зелёный</strong> — уже определено в предложении Никиты / вашем ответе.<br /><strong style=\"color:var(--ink)\">Янтарный</strong> — упомянуто или выведено, без жёстких данных.<br /><strong style=\"color:var(--ink)\">Красный</strong> — не хватает, чтобы решить, есть ли бизнес (особенно клиенты и цена).",
+      source: "Контекст: <a href=\"ingresos.html\">доходы · 4 группы</a>, <a href=\"index.html\">занятость Беларуси</a>. Предложение: чат с Никитой (дек 2025).",
+    },
+  };
+
+  const PLAN = {
+    es: [
+      {
+        id: "producto", title: "Producto (lo que Nikita ya planteó)", note: "Bastante claro a nivel MVP",
+        blocks: [
+          { title: "Problema y segmento", items: [
+            { title: "Segmento objetivo", status: "ok", body: "Establecimientos de comida rápida <em>sin</em> pantalla de cola: shawarma, food trucks, etc." },
+            { title: "Dolor del cliente final", status: "ok", body: "Ansiedad / incertidumbre mientras espera el pedido." },
+            { title: "Dolor del local", status: "ok", body: "Personal interrumpido por “¿ya está mi pedido?”." },
+            { title: "Variante pantalla de cola en la app", status: "ok", body: "Mensaje posterior de Nikita: display de cola dentro de la app (además del link por cliente)." },
+          ]},
+          { title: "Funciones", items: [
+            { title: "App instalable en teléfono del local", status: "ok", body: "Perfil + menú + gestión de pedidos." },
+            { title: "Flujo pedido → QR/link → estados", status: "ok", body: "Esperando → Preparando → Listo para recoger. Reviews opcionales." },
+            { title: "Modelo: suscripción al establecimiento + trial 30 días", status: "ok" },
+            { title: "Complejidad de implementación", status: "ok", body: "Tu nota: en implementación es mucho más simple y rápido (vs otras ideas del chat)." },
+          ]},
+        ],
+      },
+      {
+        id: "clientes", title: "Potencial de clientes (lo crítico)", note: "Aquí está casi todo lo que falta",
+        blocks: [
+          { title: "Tamaño de mercado", items: [
+            { title: "Conteo de locales aptos en Grodno", status: "ok", body: "<strong>109</strong> Food & Drink inventariados en Grodno; heurística cola → <strong>11</strong> candidatos (<strong>8 high</strong>, 3 medium); excluidas cadenas con cola digital pública. Aún falta confirmar in-situ quién no tiene pantalla." },
+            { title: "Conteo Belarús (TAM)", status: "empty", body: "Sin inventario Belstat/2GIS/Yandex filtrado. Empleo en servicios (59,46%) no sustituye este número." },
+            { title: "Quién decide la compra", status: "outline", body: "Hipótesis: dueño o encargado. No validado con entrevistas." },
+            { title: "Disposición a pagar (WTP)", status: "empty", body: "¿Cuánto BYN/mes aceptarían? Ancla con ingresos belarus-stats: micro-negocio sensible; suscripción tipo “café de más al mes” vs “otro POS”." },
+            { title: "Conversión trial → pago", status: "empty", body: "30 días gratis está definido como tactic; la tasa real es desconocida." },
+          ]},
+          { title: "Lectura con ingresos · 4 grupos", items: [
+            { title: "El pagador no es el comensal", status: "ok", body: "B2B: paga el local. El comensal solo abre un link (fricción baja — bien para adopción del lado demanda)." },
+            { title: "Presión de precio en micro-locales", status: "outline", body: "70% hogares en bajos+medios (~1 290–2 050 BYN). Dueños de shawarma suelen parecerse más a ese mundo que a “ricos” (~5 820). Suscripción alta = rechazo previsible." },
+            { title: "Precio sugerido de prueba", status: "empty", body: "Falta anclar un precio (ej. X BYN/mes) y probar con 10 dueños antes de construir de más." },
+          ]},
+        ],
+      },
+      {
+        id: "competencia",
+        title: "Competencia y sustitutos",
+        note: "En Belarús la categoría ya existe (sobre todo vía POS)",
+        blocks: [
+          { title: "Productos en Belarús / CIS", items: [
+            { title: "iiko · Arrivals (cola electrónica)", status: "ok", body: "Módulo oficial de cola en pantalla (preparando / listo), licencia + plugin. Usado en BY.<br/><a href=\"https://howto.iiko.help/article/project-iikoweb/iikoarrivals\" target=\"_blank\" rel=\"noopener\">Docs iiko Arrivals</a> · Caso BY: <a href=\"https://kkc.by/o-kompanii/otzyvy-klientov/avtomatizacija-iiko-i-upravlenie-restorannym-biznesom-chestnyj-otzyv-alekseja-orlova-iz-artfood/\" target=\"_blank\" rel=\"noopener\">ARTFOOD / KKC</a>" },
+            { title: "Quick Resto Line", status: "ok", body: "Pantalla de cola Android / Android TV para fast food y takeaway; ecosistema Quick Resto en Belarús.<br/><a href=\"https://quickresto.by/line/\" target=\"_blank\" rel=\"noopener\">quickresto.by/line</a> · <a href=\"https://quickresto.by/automation/avtomatizaciya-fastfood/\" target=\"_blank\" rel=\"noopener\">Automatización fast food</a>" },
+            { title: "Poster · Табло заказов", status: "ok", body: "Cola de preparación/listos integrada en Poster POS (todos los planes; Pro + Kitchen Kit).<br/><a href=\"https://joinposter.com/applications/notifydisplay\" target=\"_blank\" rel=\"noopener\">Poster · Табло заказов</a>" },
+            { title: "EatHub · cola / voz", status: "ok", body: "Tablero + voz por nombre/número; statuses desde iiko.<br/><a href=\"https://eathub.tech/queue/\" target=\"_blank\" rel=\"noopener\">eathub.tech/queue</a>" },
+          ]},
+          { title: "Adyacentes (pedido QR, no solo cola)", items: [
+            { title: "eSmak.by", status: "ok", body: "QR → Telegram → pedido/pago; integración iiko. BY + CIS.<br/><a href=\"https://e-smak.by/\" target=\"_blank\" rel=\"noopener\">e-smak.by</a>" },
+            { title: "oficiant.by", status: "ok", body: "QR-menú / pedido web en Belarús; tracking de etapas del pedido.<br/><a href=\"https://oficiant.by/\" target=\"_blank\" rel=\"noopener\">oficiant.by</a>" },
+          ]},
+          { title: "Sustitutos gratis / caseros", items: [
+            { title: "Papel, gritar, Telegram", status: "ok", body: "Lo que ya usan muchos micro-locales: ticket, voz, “te escribo cuando esté”. Coste ~0; fricción alta para el staff." },
+          ]},
+          { title: "Otros países · qué tan moderno es esto", items: [
+            { title: "No reinventamos la rueda", status: "ok", body: "Cola en pantalla + estado del pedido es estándar en fast food avanzado desde hace años. En Belarús el atraso está en <em>adopción en micro-locales</em>, no en que la idea sea nueva." },
+            { title: "Cadenas globales", status: "ok", body: "McDonald’s, Burger King, KFC, Starbucks: kioscos, pantallas “preparing / ready” y/o app “your order is ready”. El cliente ya espera esa experiencia en marcas grandes. En BY, Mak.by/BK ya operan con UI de cola — por eso salieron de la lista de candidatos." },
+            { title: "POS / KDS en mercados maduros", status: "ok", body: "Toast, Square, Revel, Oracle MICROS: kitchen display + guest-facing status es commodity en EE.UU./UE para quien paga automatización. Ejemplo: <a href=\"https://pos.toasttab.com/products/kitchen-display-system\" target=\"_blank\" rel=\"noopener\">Toast KDS</a>. Equivalente CIS: iiko / Poster / Quick Resto (arriba)." },
+            { title: "Asia (referencia de modernidad)", status: "ok", body: "Corea/Japón/China: kioscos, QR ubícuos, tracking en app/WeChat/Kakao casi por defecto en cadenas y muchos independientes urbanizados. El listón de “moderno” para el comensal está más alto que en Grodno street food." },
+            { title: "Lectura para el usuario local", status: "ok", body: "Si un dueño dice “nunca vi eso”: en Belarús sí existe (iiko/Quick Resto); en el mundo es rutinario. El producto de Nikita no inventa la categoría — propone un atajo barato para quien aún no entra a un POS completo." },
+          ]},
+          { title: "Implicaciones", items: [
+            { title: "Hueco vs incumbents", status: "ok", body: "La categoría <em>ya existe</em>. El hueco sería “cola mínima en el teléfono, sin POS caro” — justo el segmento más sensible al precio." },
+            { title: "Por qué cambiarían al producto de Nikita", status: "empty", body: "Falta valor medible frente a iiko/Quick Resto/papel: minutos ahorrados, menos interrupciones, precio vs licencia POS." },
+            { title: "¿Vale la pena implementarlo ahora?", status: "ok", body: "<strong>No como producto grande.</strong> Validar 5–10 high-fit + precio concreto antes de codear serio. Si nadie paga un trial, no vale." },
+            { title: "Código abierto / adaptar", status: "ok", body: "Repos cercanos: <a href=\"https://github.com/Matts-Baps/ByteOrder\" target=\"_blank\" rel=\"noopener\">ByteOrder</a> (QR + estados), <a href=\"https://github.com/satisfecho/pos\" target=\"_blank\" rel=\"noopener\">satisfecho/pos</a> (POS completo). Adaptar a RU viable; hay que <em>recortar</em> a cola mínima, no forkear un POS entero." },
+          ]},
+        ],
+      },
+      {
+        id: "riesgos", title: "Riesgos y preguntas abiertas", note: "Decidir go / no-go",
+        blocks: [
+          { title: "Riesgos", items: [
+            { title: "Nice-to-have, no must-have", status: "ok", body: "El local sobrevive sin la app. Quien puede pagar ya mira iiko/Quick Resto; quien no, prioriza impuestos/personal. Prioridad baja salvo que el precio sea “café al mes”." },
+            { title: "Adopción del staff", status: "empty", body: "Si crear el pedido + QR suma 10–15 s por orden en hora pico, puede abandonarse." },
+            { title: "Canal de venta", status: "outline", body: "Hay contactos IG/Telegram en varios prospectos locales — canal de outreach usable. Falta dedicarlo a vender cola." },
+            { title: "Idioma / UX RU-BY", status: "outline", body: "Mercado local habla ruso (y a veces bielorruso). Interfaz EN-only sería freno." },
+          ]},
+          { title: "Siguiente experimento barato", items: [
+            { title: "Validación antes de codear mucho", status: "empty", body: "<ul><li>Listar 30 locales en Grodno (mapa + visita).</li><li>Hablar con 10 dueños: ¿pagan 15 / 25 / 40 BYN al mes por esto?</li><li>Mock del QR + 3 estados en un fin de semana; trial manual.</li><li>Criterio go: ≥3 locales pagan o dejan depósito tras trial corto.</li></ul>" },
+          ]},
+        ],
+      },
+      {
+        id: "negocio", title: "Modelo de negocio", note: "Esqueleto sí, números no",
+        blocks: [
+          { title: "Ingresos y costos", items: [
+            { title: "Suscripción B2B", status: "ok", body: "Definido a alto nivel." },
+            { title: "Precio, planes, anual vs mensual", status: "empty" },
+            { title: "Costo de adquirir un local (CAC)", status: "empty" },
+            { title: "Churn esperado", status: "empty" },
+            { title: "Costo infra (hosting, SMS/push, QR)", status: "outline", body: "Debería ser bajo si es web-link; falta estimar." },
+          ]},
+        ],
+      },
+    ],
+    en: [
+      {
+        id: "producto", title: "Product (what Nikita already outlined)", note: "Fairly clear at MVP level",
+        blocks: [
+          { title: "Problem and segment", items: [
+            { title: "Target segment", status: "ok", body: "Fast-food venues <em>without</em> a queue screen: shawarma, food trucks, etc." },
+            { title: "End-customer pain", status: "ok", body: "Anxiety / uncertainty while waiting for the order." },
+            { title: "Venue pain", status: "ok", body: "Staff interrupted by “is my order ready?”." },
+            { title: "In-app queue display variant", status: "ok", body: "Nikita’s later message: queue display inside the app (besides the per-customer link)." },
+          ]},
+          { title: "Features", items: [
+            { title: "Installable app on the venue phone", status: "ok", body: "Profile + menu + order management." },
+            { title: "Order → QR/link → statuses flow", status: "ok", body: "Waiting → Preparing → Ready for pickup. Optional reviews." },
+            { title: "Model: venue subscription + 30-day trial", status: "ok" },
+            { title: "Implementation complexity", status: "ok", body: "Your note: much simpler and faster to implement (vs other ideas in the chat)." },
+          ]},
+        ],
+      },
+      {
+        id: "clientes", title: "Customer potential (the critical part)", note: "Almost everything missing sits here",
+        blocks: [
+          { title: "Market size", items: [
+            { title: "Count of fit venues in Grodno", status: "ok", body: "<strong>109</strong> Food & Drink inventoried in Grodno; queue heuristic → <strong>11</strong> candidates (<strong>8 high</strong>, 3 medium); chains with public digital queues excluded. Still need on-site confirmation who lacks a screen." },
+            { title: "Belarus count (TAM)", status: "empty", body: "No filtered Belstat/2GIS/Yandex inventory. Services employment (59.46%) does not replace this number." },
+            { title: "Who decides the purchase", status: "outline", body: "Hypothesis: owner or shift lead. Not validated with interviews." },
+            { title: "Willingness to pay (WTP)", status: "empty", body: "How many BYN/month would they accept? Anchor with belarus-stats income: micro-business is sensitive; “one more coffee a month” vs “another POS”." },
+            { title: "Trial → paid conversion", status: "empty", body: "30 free days is defined as a tactic; the real rate is unknown." },
+          ]},
+          { title: "Reading via income · 4 groups", items: [
+            { title: "The payer is not the diner", status: "ok", body: "B2B: the venue pays. The diner only opens a link (low friction — good for demand-side adoption)." },
+            { title: "Price pressure on micro-venues", status: "outline", body: "70% of households in low+middle (~1,290–2,050 BYN). Shawarma owners often look more like that world than “rich” (~5,820). High subscription = predictable rejection." },
+            { title: "Suggested test price", status: "empty", body: "Missing: pick a price (e.g. X BYN/mo) and test with 10 owners before building too much." },
+          ]},
+        ],
+      },
+      {
+        id: "competencia",
+        title: "Competition and substitutes",
+        note: "In Belarus the category already exists (mostly via POS)",
+        blocks: [
+          { title: "Products in Belarus / CIS", items: [
+            { title: "iiko · Arrivals (electronic queue)", status: "ok", body: "Official on-screen queue module (preparing / ready), license + plugin. Used in BY.<br/><a href=\"https://howto.iiko.help/article/project-iikoweb/iikoarrivals\" target=\"_blank\" rel=\"noopener\">iiko Arrivals docs</a> · BY case: <a href=\"https://kkc.by/o-kompanii/otzyvy-klientov/avtomatizacija-iiko-i-upravlenie-restorannym-biznesom-chestnyj-otzyv-alekseja-orlova-iz-artfood/\" target=\"_blank\" rel=\"noopener\">ARTFOOD / KKC</a>" },
+            { title: "Quick Resto Line", status: "ok", body: "Android / Android TV queue board for fast food and takeaway; Quick Resto ecosystem in Belarus.<br/><a href=\"https://quickresto.by/line/\" target=\"_blank\" rel=\"noopener\">quickresto.by/line</a> · <a href=\"https://quickresto.by/automation/avtomatizaciya-fastfood/\" target=\"_blank\" rel=\"noopener\">Fast-food automation</a>" },
+            { title: "Poster · Order board", status: "ok", body: "Preparing/ready board inside Poster POS (all plans; Pro + Kitchen Kit).<br/><a href=\"https://joinposter.com/applications/notifydisplay\" target=\"_blank\" rel=\"noopener\">Poster · Табло заказов</a>" },
+            { title: "EatHub · queue / voice", status: "ok", body: "Board + name/number voice call; statuses from iiko.<br/><a href=\"https://eathub.tech/queue/\" target=\"_blank\" rel=\"noopener\">eathub.tech/queue</a>" },
+          ]},
+          { title: "Adjacent (QR ordering, not queue-only)", items: [
+            { title: "eSmak.by", status: "ok", body: "QR → Telegram → order/pay; iiko integration. BY + CIS.<br/><a href=\"https://e-smak.by/\" target=\"_blank\" rel=\"noopener\">e-smak.by</a>" },
+            { title: "oficiant.by", status: "ok", body: "QR menu / web ordering in Belarus; order-stage tracking.<br/><a href=\"https://oficiant.by/\" target=\"_blank\" rel=\"noopener\">oficiant.by</a>" },
+          ]},
+          { title: "Free / DIY substitutes", items: [
+            { title: "Paper, shouting, Telegram", status: "ok", body: "What many micro-venues already use: ticket, voice, “I’ll message when ready”. ~0 cost; high staff friction." },
+          ]},
+          { title: "Other countries · how modern this already is", items: [
+            { title: "We’re not reinventing the wheel", status: "ok", body: "On-screen queues + order status have been standard in advanced fast food for years. In Belarus the lag is <em>adoption in micro-venues</em>, not novelty of the idea." },
+            { title: "Global chains", status: "ok", body: "McDonald’s, Burger King, KFC, Starbucks: kiosks, “preparing / ready” boards and/or app “your order is ready”. Guests already expect that at big brands. In BY, Mak.by/BK already run queue UIs — that’s why they were dropped from candidates." },
+            { title: "POS / KDS in mature markets", status: "ok", body: "Toast, Square, Revel, Oracle MICROS: kitchen display + guest-facing status is commodity in the US/EU for venues that pay for automation. Example: <a href=\"https://pos.toasttab.com/products/kitchen-display-system\" target=\"_blank\" rel=\"noopener\">Toast KDS</a>. CIS equivalents: iiko / Poster / Quick Resto (above)." },
+            { title: "Asia (modernity benchmark)", status: "ok", body: "Korea/Japan/China: kiosks, ubiquitous QR, in-app / WeChat / Kakao tracking almost default at chains and many urban independents. The guest bar for “modern” is higher than Grodno street food." },
+            { title: "Takeaway for a local owner", status: "ok", body: "If an owner says “I’ve never seen this”: it already exists in Belarus (iiko/Quick Resto); worldwide it’s routine. Nikita’s product doesn’t invent the category — it offers a cheap shortcut for venues not ready for a full POS." },
+          ]},
+          { title: "Implications", items: [
+            { title: "Gap vs incumbents", status: "ok", body: "The category <em>already exists</em>. The gap would be “minimal queue on a phone, no expensive POS” — exactly the most price-sensitive segment." },
+            { title: "Why they would switch to Nikita’s product", status: "empty", body: "Missing measurable value vs iiko/Quick Resto/paper: minutes saved, fewer interruptions, price vs POS license." },
+            { title: "Worth building now?", status: "ok", body: "<strong>Not as a big product.</strong> Validate 5–10 high-fit venues + a concrete price before serious coding. If nobody pays for a trial, skip." },
+            { title: "Open source / adapt", status: "ok", body: "Nearby repos: <a href=\"https://github.com/Matts-Baps/ByteOrder\" target=\"_blank\" rel=\"noopener\">ByteOrder</a> (QR + statuses), <a href=\"https://github.com/satisfecho/pos\" target=\"_blank\" rel=\"noopener\">satisfecho/pos</a> (full POS). RU i18n doable; <em>cut down</em> to a minimal queue — don’t fork a whole POS." },
+          ]},
+        ],
+      },
+      {
+        id: "riesgos", title: "Risks and open questions", note: "Decide go / no-go",
+        blocks: [
+          { title: "Risks", items: [
+            { title: "Nice-to-have, not must-have", status: "ok", body: "The venue survives without the app. Who can pay already looks at iiko/Quick Resto; who can’t prioritises taxes/staff. Low priority unless price is “a coffee a month”." },
+            { title: "Staff adoption", status: "empty", body: "If creating the order + QR adds 10–15 s per order at peak, it may be abandoned." },
+            { title: "Sales channel", status: "outline", body: "IG/Telegram contacts exist on several local prospects — usable outreach channel. Still need to pitch the queue product." },
+            { title: "Language / RU-BY UX", status: "outline", body: "Local market speaks Russian (sometimes Belarusian). EN-only UI would be a brake." },
+          ]},
+          { title: "Next cheap experiment", items: [
+            { title: "Validate before coding a lot", status: "empty", body: "<ul><li>List 30 Grodno venues (map + visit).</li><li>Talk to 10 owners: would they pay 15 / 25 / 40 BYN/mo for this?</li><li>Weekend mock of QR + 3 statuses; manual trial.</li><li>Go criterion: ≥3 venues pay or leave a deposit after a short trial.</li></ul>" },
+          ]},
+        ],
+      },
+      {
+        id: "negocio", title: "Business model", note: "Skeleton yes, numbers no",
+        blocks: [
+          { title: "Revenue and costs", items: [
+            { title: "B2B subscription", status: "ok", body: "Defined at a high level." },
+            { title: "Price, plans, annual vs monthly", status: "empty" },
+            { title: "Cost to acquire a venue (CAC)", status: "empty" },
+            { title: "Expected churn", status: "empty" },
+            { title: "Infra cost (hosting, SMS/push, QR)", status: "outline", body: "Should be low if web-link based; still needs an estimate." },
+          ]},
+        ],
+      },
+    ],
+    ru: [
+      {
+        id: "producto", title: "Продукт (что уже описал Никита)", note: "На уровне MVP довольно ясно",
+        blocks: [
+          { title: "Проблема и сегмент", items: [
+            { title: "Целевой сегмент", status: "ok", body: "Точки фастфуда <em>без</em> экрана очереди: шаурма, фудтраки и т.п." },
+            { title: "Боль конечного клиента", status: "ok", body: "Тревога / неопределённость, пока ждёт заказ." },
+            { title: "Боль заведения", status: "ok", body: "Персонал отвлекают вопросами «мой заказ уже готов?»." },
+            { title: "Вариант табло очереди в приложении", status: "ok", body: "Позже Никита: дисплей очереди внутри приложения (помимо ссылки для клиента)." },
+          ]},
+          { title: "Функции", items: [
+            { title: "Устанавливаемое приложение на телефон точки", status: "ok", body: "Профиль + меню + управление заказами." },
+            { title: "Поток заказ → QR/ссылка → статусы", status: "ok", body: "Ожидание → Готовится → Готово к выдаче. Отзывы опционально." },
+            { title: "Модель: подписка для заведения + trial 30 дней", status: "ok" },
+            { title: "Сложность реализации", status: "ok", body: "Ваша заметка: по реализации намного проще и быстрее (чем другие идеи в чате)." },
+          ]},
+        ],
+      },
+      {
+        id: "clientes", title: "Потенциал клиентов (критично)", note: "Здесь почти всё, чего не хватает",
+        blocks: [
+          { title: "Размер рынка", items: [
+            { title: "Число подходящих точек в Гродно", status: "ok", body: "<strong>109</strong> Food & Drink учтено в Гродно; эвристика очереди → <strong>11</strong> кандидатов (<strong>8 high</strong>, 3 medium); сети с публичной цифровой очередью исключены. Нужно подтвердить на месте, у кого нет экрана." },
+            { title: "Число по Беларуси (TAM)", status: "empty", body: "Нет отфильтрованного инвентаря Белстат/2GIS/Яндекс. Занятость в услугах (59,46%) это число не заменяет." },
+            { title: "Кто принимает решение о покупке", status: "outline", body: "Гипотеза: владелец или сменный. Не проверено интервью." },
+            { title: "Готовность платить (WTP)", status: "empty", body: "Сколько BYN/мес примут? Якорь по доходам belarus-stats: микробизнес чувствителен; «ещё один кофе в месяц» vs «ещё один POS»." },
+            { title: "Конверсия trial → оплата", status: "empty", body: "30 бесплатных дней заданы как тактика; реальная ставка неизвестна." },
+          ]},
+          { title: "Чтение через доходы · 4 группы", items: [
+            { title: "Платит не посетитель", status: "ok", body: "B2B: платит точка. Посетитель только открывает ссылку (низкое трение — хорошо для adoption на стороне спроса)." },
+            { title: "Давление цены на микро-точки", status: "outline", body: "70% домохозяйств в низких+средних (~1 290–2 050 BYN). Владельцы шаурмы ближе к этому миру, чем к «богатым» (~5 820). Высокая подписка = предсказуемый отказ." },
+            { title: "Предлагаемая тестовая цена", status: "empty", body: "Нужно зафиксировать цену (напр. X BYN/мес) и проверить с 10 владельцами до большой разработки." },
+          ]},
+        ],
+      },
+      {
+        id: "competencia",
+        title: "Конкуренция и заменители",
+        note: "В Беларуси категория уже есть (в основном через POS)",
+        blocks: [
+          { title: "Продукты в Беларуси / СНГ", items: [
+            { title: "iiko · Arrivals (электронная очередь)", status: "ok", body: "Официальный модуль очереди на экране (готовится / готов), лицензия + плагин. Используется в BY.<br/><a href=\"https://howto.iiko.help/article/project-iikoweb/iikoarrivals\" target=\"_blank\" rel=\"noopener\">Docs iiko Arrivals</a> · Кейс BY: <a href=\"https://kkc.by/o-kompanii/otzyvy-klientov/avtomatizacija-iiko-i-upravlenie-restorannym-biznesom-chestnyj-otzyv-alekseja-orlova-iz-artfood/\" target=\"_blank\" rel=\"noopener\">ARTFOOD / KKC</a>" },
+            { title: "Quick Resto Line", status: "ok", body: "Экран очереди Android / Android TV для фастфуда и takeaway; экосистема Quick Resto в Беларуси.<br/><a href=\"https://quickresto.by/line/\" target=\"_blank\" rel=\"noopener\">quickresto.by/line</a> · <a href=\"https://quickresto.by/automation/avtomatizaciya-fastfood/\" target=\"_blank\" rel=\"noopener\">Автоматизация фастфуда</a>" },
+            { title: "Poster · Табло заказов", status: "ok", body: "Табло готовится/готово внутри Poster POS (все тарифы; Pro + Kitchen Kit).<br/><a href=\"https://joinposter.com/applications/notifydisplay\" target=\"_blank\" rel=\"noopener\">Poster · Табло заказов</a>" },
+            { title: "EatHub · очередь / голос", status: "ok", body: "Табло + озвучка имени/номера; статусы из iiko.<br/><a href=\"https://eathub.tech/queue/\" target=\"_blank\" rel=\"noopener\">eathub.tech/queue</a>" },
+          ]},
+          { title: "Рядом (QR-заказ, не только очередь)", items: [
+            { title: "eSmak.by", status: "ok", body: "QR → Telegram → заказ/оплата; интеграция iiko. BY + СНГ.<br/><a href=\"https://e-smak.by/\" target=\"_blank\" rel=\"noopener\">e-smak.by</a>" },
+            { title: "oficiant.by", status: "ok", body: "QR-меню / веб-заказ в Беларуси; трекинг этапов заказа.<br/><a href=\"https://oficiant.by/\" target=\"_blank\" rel=\"noopener\">oficiant.by</a>" },
+          ]},
+          { title: "Бесплатные / самодельные замены", items: [
+            { title: "Бумага, крик, Telegram", status: "ok", body: "То, чем уже пользуются микро-точки: талон, голос, «напишу, когда готово». ~0 стоимость; высокая нагрузка на персонал." },
+          ]},
+          { title: "Другие страны · насколько это уже современно", items: [
+            { title: "Мы не изобретаем велосипед", status: "ok", body: "Очередь на экране + статус заказа — стандарт продвинутого фастфуда уже много лет. В Беларуси отстаёт <em>внедрение в микро-точках</em>, а не новизна идеи." },
+            { title: "Глобальные сети", status: "ok", body: "McDonald’s, Burger King, KFC, Starbucks: киоски, табло «готовится / готов» и/или app «заказ готов». Гость уже ждёт этого у крупных брендов. В BY у Mak.by/BK уже есть UI очереди — поэтому их убрали из кандидатов." },
+            { title: "POS / KDS на зрелых рынках", status: "ok", body: "Toast, Square, Revel, Oracle MICROS: kitchen display + статус для гостя — commodity в США/Европе у тех, кто платит за автоматизацию. Пример: <a href=\"https://pos.toasttab.com/products/kitchen-display-system\" target=\"_blank\" rel=\"noopener\">Toast KDS</a>. Аналоги в СНГ: iiko / Poster / Quick Resto (выше)." },
+            { title: "Азия (ориентир современности)", status: "ok", body: "Корея/Япония/Китай: киоски, вездесущий QR, трекинг в app/WeChat/Kakao почти по умолчанию у сетей и многих городских независимых. Планка «современно» для гостя выше, чем у street food в Гродно." },
+            { title: "Вывод для местного владельца", status: "ok", body: "Если владелец говорит «никогда не видел»: в Беларуси это уже есть (iiko/Quick Resto); в мире — рутина. Продукт Никиты не создаёт категорию — даёт дешёвый shortcut тем, кто ещё не готов к полному POS." },
+          ]},
+          { title: "Выводы", items: [
+            { title: "Ниша vs incumbents", status: "ok", body: "Категория <em>уже есть</em>. Ниша — «минимальная очередь на телефоне без дорогого POS» — как раз самый чувствительный к цене сегмент." },
+            { title: "Почему перейдут на продукт Никиты", status: "empty", body: "Нет измеримого value vs iiko/Quick Resto/бумага: минуты экономии, меньше отвлечений, цена vs лицензия POS." },
+            { title: "Стоит ли делать сейчас?", status: "ok", body: "<strong>Не как большой продукт.</strong> Сначала 5–10 high-fit + конкретная цена. Если никто не платит за trial — не стоит." },
+            { title: "Open source / адаптировать", status: "ok", body: "Близкие репозитории: <a href=\"https://github.com/Matts-Baps/ByteOrder\" target=\"_blank\" rel=\"noopener\">ByteOrder</a> (QR + статусы), <a href=\"https://github.com/satisfecho/pos\" target=\"_blank\" rel=\"noopener\">satisfecho/pos</a> (полный POS). RU i18n реален; нужно <em>урезать</em> до минимальной очереди — не форкать весь POS." },
+          ]},
+        ],
+      },
+      {
+        id: "riesgos", title: "Риски и открытые вопросы", note: "Решить go / no-go",
+        blocks: [
+          { title: "Риски", items: [
+            { title: "Nice-to-have, не must-have", status: "ok", body: "Точка живёт без приложения. Кто может платить — смотрит iiko/Quick Resto; кто нет — налоги/персонал. Низкий приоритет, если цена не «кофе в месяц»." },
+            { title: "Adoption персонала", status: "empty", body: "Если создание заказа + QR даёт +10–15 с на заказ в пик, могут забросить." },
+            { title: "Канал продаж", status: "outline", body: "У ряда локальных prospect есть IG/Telegram — канал outreach можно использовать. Нужно продавать очередь." },
+            { title: "Язык / UX RU-BY", status: "outline", body: "Локальный рынок говорит по-русски (иногда по-белорусски). Только EN-интерфейс будет тормозом." },
+          ]},
+          { title: "Следующий дешёвый эксперимент", items: [
+            { title: "Валидация до большого кода", status: "empty", body: "<ul><li>Список 30 точек в Гродно (карта + визит).</li><li>Разговор с 10 владельцами: заплатят 15 / 25 / 40 BYN/мес за это?</li><li>Мок QR + 3 статуса за выходные; ручной trial.</li><li>Критерий go: ≥3 точки платят или оставляют депозит после короткого trial.</li></ul>" },
+          ]},
+        ],
+      },
+      {
+        id: "negocio", title: "Бизнес-модель", note: "Каркас есть, цифр нет",
+        blocks: [
+          { title: "Доходы и затраты", items: [
+            { title: "B2B-подписка", status: "ok", body: "Определено на высоком уровне." },
+            { title: "Цена, планы, год vs месяц", status: "empty" },
+            { title: "Стоимость привлечения точки (CAC)", status: "empty" },
+            { title: "Ожидаемый churn", status: "empty" },
+            { title: "Инфра (хостинг, SMS/push, QR)", status: "outline", body: "Должно быть дёшево при web-ссылке; оценку всё же нужно сделать." },
+          ]},
+        ],
+      },
+    ],
+  };
+
+  let lang = "es";
+  let filter = "all";
+  let openIds = new Set();
+
+  function ui() { return I18N[lang] || I18N.es; }
+  function plan() { return PLAN[lang] || PLAN.es; }
+
+  function flatten(p) {
+    return p.flatMap((s) => s.blocks.flatMap((b) => b.items));
+  }
+  function counts(items) {
+    return {
+      total: items.length,
+      ok: items.filter((i) => i.status === "ok").length,
+      outline: items.filter((i) => i.status === "outline").length,
+      empty: items.filter((i) => i.status === "empty").length,
+    };
+  }
+  function sectionCounts(s) {
+    return counts(s.blocks.flatMap((b) => b.items));
+  }
+
+  function applyStatic() {
+    const t = ui();
+    document.documentElement.lang = lang;
+    document.title = t.doc_title;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (t[k] != null) el.textContent = t[k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-html");
+      if (t[k] != null) el.innerHTML = t[k];
+    });
+    document.querySelectorAll(".lang button").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+    });
+  }
+
+  let ezData = null;
+  let ezFilter = "all";
+
+  async function loadEnglishZone() {
+    try {
+      const res = await fetch("data/grodno-food.json", { cache: "no-store" });
+      ezData = await res.json();
+    } catch (e) {
+      ezData = null;
+    }
+    renderEnglishZone();
+  }
+
+  function renderEnglishZone() {
+    const t = ui();
+    const stats = document.getElementById("ez-stats");
+    const list = document.getElementById("ez-list");
+    const meta = document.getElementById("ez-meta");
+    const pills = document.getElementById("ez-pills");
+    if (!stats || !list) return;
+    if (!ezData) {
+      stats.innerHTML = "";
+      list.innerHTML = `<p class="funnel-intro">${t.ez_empty || "—"}</p>`;
+      if (meta) meta.textContent = t.ez_meta || "";
+      return;
+    }
+    const fit = ezData.fit_summary || {};
+    const cand = (ezData.queue_candidates || []).length;
+    const high = fit.high || 0;
+    const verified = (ezData.by_status && ezData.by_status.verified) || 0;
+    if (meta) {
+      meta.textContent = (t.ez_meta_counts || t.ez_meta || "")
+        .replace("{food}", ezData.total_food_drink)
+        .replace("{cand}", cand)
+        .replace("{high}", high);
+    }
+    if (pills) {
+      pills.innerHTML = `
+        ${high ? `<span class="pill ok">${high}</span>` : ""}
+        ${fit.medium ? `<span class="pill outline">${fit.medium}</span>` : ""}
+        ${cand ? `<span class="pill empty">${cand}</span>` : ""}
+        <span class="chev">▾</span>`;
+    }
+    stats.innerHTML = `
+      <div class="stat"><strong>${ezData.total_food_drink}</strong><span>${t.ez_stat_food}</span></div>
+      <div class="stat mid"><strong>${cand}</strong><span>${t.ez_stat_cand}</span></div>
+      <div class="stat ok"><strong>${high}</strong><span>${t.ez_stat_high}</span></div>
+      <div class="stat"><strong>${verified}</strong><span>${t.ez_stat_ver}</span></div>
+    `;
+    const items = (ezData.queue_candidates || []).filter((x) => ezFilter === "all" || x.fit === ezFilter);
+    if (!items.length) {
+      list.innerHTML = `<p class="funnel-intro">${t.ez_empty}</p>`;
+      return;
+    }
+    const fitLabel = { high: t.ez_fit_high, medium: t.ez_fit_medium, low: t.ez_fit_low };
+    const statusCls = { high: "ok", medium: "outline", low: "empty" };
+    list.innerHTML = items.map((x) => {
+      const st = statusCls[x.fit] || "outline";
+      const tags = (x.yandex || []).slice(0, 3).join(", ");
+      const contact = [x.has_ig ? "IG" : null, x.has_tg ? "TG/tel" : null].filter(Boolean).join(" · ") || "—";
+      const reason = x.fit_reason || "";
+      return `<article class="item">
+        <span class="badge ${st}"></span>
+        <div>
+          <p class="item-title">${x.name}</p>
+          <p class="item-status ${st}">${fitLabel[x.fit] || x.fit} · ${x.status}</p>
+          <div class="item-body">${x.address || ""}<br/>${tags}<br/>Contacto: ${contact}${reason ? `<br/>${reason}` : ""}</div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function bindGroupToggle(headId, panelId) {
+    document.getElementById(headId)?.addEventListener("click", () => {
+      const sec = document.getElementById(panelId);
+      const btn = document.getElementById(headId);
+      if (!sec || !btn) return;
+      const open = !sec.classList.contains("open");
+      sec.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  }
+  bindGroupToggle("ez-head", "ez-panel");
+  bindGroupToggle("cov-head", "cov-panel");
+
+  document.querySelectorAll("#ez-filters button").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      ezFilter = btn.dataset.ez;
+      document.querySelectorAll("#ez-filters button").forEach((b) =>
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false")
+      );
+      renderEnglishZone();
+    });
+  });
+
+  function renderStats() {
+    const t = ui();
+    const c = counts(flatten(plan()));
+    const pct = Math.round((c.ok / c.total) * 100);
+    document.getElementById("stats").innerHTML = `
+      <div class="stat ok"><strong>${c.ok}</strong><span>${t.stat_ok}</span></div>
+      <div class="stat mid"><strong>${c.outline}</strong><span>${t.stat_outline}</span></div>
+      <div class="stat bad"><strong>${c.empty}</strong><span>${t.stat_empty}</span></div>
+      <div class="stat"><strong>${pct}%</strong><span>${t.stat_pct.replace("{n}", c.total)}</span></div>
+    `;
+    const meta = document.getElementById("cov-meta");
+    const pills = document.getElementById("cov-pills");
+    if (meta) {
+      meta.textContent = (t.cov_meta_counts || t.cov_meta || "")
+        .replace("{ok}", c.ok)
+        .replace("{outline}", c.outline)
+        .replace("{empty}", c.empty)
+        .replace("{n}", c.total);
+    }
+    if (pills) {
+      pills.innerHTML = `
+        ${c.ok ? `<span class="pill ok">${c.ok}</span>` : ""}
+        ${c.outline ? `<span class="pill outline">${c.outline}</span>` : ""}
+        ${c.empty ? `<span class="pill empty">${c.empty}</span>` : ""}
+        <span class="chev">▾</span>`;
+    }
+  }
+
+  function statusLabel(st) {
+    const t = ui();
+    return t["status_" + st] || st;
+  }
+
+  function renderSections() {
+    const t = ui();
+    const root = document.getElementById("sections");
+    root.innerHTML = plan()
+      .map((section) => {
+        const c = sectionCounts(section);
+        const showSec =
+          filter === "all" ||
+          section.blocks.some((b) => b.items.some((it) => it.status === filter));
+        const isOpen = openIds.has(section.id);
+        const blocks = section.blocks
+          .map((block) => {
+            const items = block.items.filter((it) => filter === "all" || it.status === filter);
+            if (!items.length) return "";
+            return `
+              <div style="margin-top:.85rem">
+                <p style="margin:0 0 .45rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">${block.title}</p>
+                <div class="items">
+                  ${items
+                    .map(
+                      (it) => `
+                    <article class="item">
+                      <span class="badge ${it.status}"></span>
+                      <div>
+                        <p class="item-title">${it.title}</p>
+                        <p class="item-status ${it.status}">${statusLabel(it.status)}</p>
+                        ${it.body ? `<div class="item-body">${it.body}</div>` : ""}
+                      </div>
+                    </article>`
+                    )
+                    .join("")}
+                </div>
+              </div>`;
+          })
+          .join("");
+        const meta = t.meta
+          .replace("{note}", section.note)
+          .replace("{ok}", c.ok)
+          .replace("{outline}", c.outline)
+          .replace("{empty}", c.empty);
+        return `
+          <section class="section ${isOpen ? "open" : ""}" data-sec="${section.id}" ${showSec ? "" : "hidden"}>
+            <button type="button" class="section-head" aria-expanded="${isOpen}">
+              <div>
+                <h3>${section.title}</h3>
+                <p class="section-meta">${meta}</p>
+              </div>
+              <div class="pills">
+                ${c.ok ? `<span class="pill ok">${c.ok}</span>` : ""}
+                ${c.outline ? `<span class="pill outline">${c.outline}</span>` : ""}
+                ${c.empty ? `<span class="pill empty">${c.empty}</span>` : ""}
+                <span class="chev">▾</span>
+              </div>
+            </button>
+            <div class="section-body">${blocks}</div>
+          </section>`;
+      })
+      .join("");
+
+    root.querySelectorAll(".section-head").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = btn.closest(".section");
+        const id = sec.dataset.sec;
+        const open = !sec.classList.contains("open");
+        sec.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        if (open) openIds.add(id);
+        else openIds.delete(id);
+      });
+    });
+  }
+
+  function applyLang(next) {
+    lang = next;
+    try { localStorage.setItem("belarus-ingresos-lang", lang); } catch (_) {}
+    applyStatic();
+    renderStats();
+    renderSections();
+    renderEnglishZone();
+  }
+
+  document.querySelectorAll(".lang button").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+  document.querySelectorAll("#status-filters button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filter = btn.dataset.filter;
+      document.querySelectorAll("#status-filters button").forEach((b) =>
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false")
+      );
+      renderSections();
+    });
+  });
+
+  try {
+    const saved = localStorage.getItem("belarus-ingresos-lang");
+    if (saved && I18N[saved]) lang = saved;
+  } catch (_) {}
+  applyLang(lang);
+  loadEnglishZone();
+  </script>
+</body>
+</html>
