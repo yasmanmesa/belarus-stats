@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Empleo en Belarús</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e8efe6; --bg-deep: #d5e0d2; --ink: #1a2418; --ink-soft: #4a5746;
+      --panel: rgba(255, 252, 247, 0.82); --panel-solid: #fffaf3;
+      --line: rgba(26, 36, 24, 0.12); --accent: #b42318;
+      --pine: #2f5d3a; --pine-deep: #1e3d26;
+      --phys: #8a6a3a; --phys-bg: rgba(138, 106, 58, 0.12);
+      --dig: #2a6f8f; --dig-bg: rgba(42, 111, 143, 0.12);
+      --human: #7a2f4a; --human-bg: rgba(122, 47, 74, 0.1);
+      --paper: #9a3412; --eok: #166534; --material: #57534e;
+      --abroad: #1e3a5f; --pilot: #6b5b2e;
+      --shadow: 0 18px 40px rgba(30, 61, 38, 0.08); --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(47, 93, 58, 0.18), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(180, 35, 24, 0.08), transparent 45%),
+        linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 100%);
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    main { position: relative; width: min(780px, calc(100% - 2rem)); margin: 0 auto; padding: 3.5rem 0 4.5rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.55rem; margin: 0 0 0.9rem;
+      color: var(--pine); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      animation: rise 0.7s ease both;
+    }
+    .eyebrow::before { content: ""; width: 1.4rem; height: 2px; background: var(--accent); }
+    h1 {
+      margin: 0 0 0.65rem; font-family: "Literata", Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+      animation: rise 0.7s ease 0.08s both;
+    }
+    .lede {
+      margin: 0 0 1.5rem; max-width: 44rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.55;
+      animation: rise 0.7s ease 0.16s both;
+    }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 0.65rem 1.1rem; margin-bottom: 1.75rem;
+      color: var(--ink-soft); font-size: 0.8rem; animation: rise 0.7s ease 0.2s both;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .swatch { width: 0.75rem; height: 0.75rem; border-radius: 3px; flex-shrink: 0; }
+    .swatch.phys { background: var(--phys); }
+    .swatch.dig { background: var(--dig); }
+    .swatch.human { background: var(--human); }
+    .swatch.no-human { background: rgba(26, 36, 24, 0.35); }
+    .swatch.paper { background: var(--paper); }
+    .swatch.eok { background: var(--eok); }
+    .swatch.material { background: var(--material); }
+    .swatch.abroad { background: var(--abroad); }
+    .swatch.pilot { background: var(--pilot); }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.75rem;
+      animation: rise 0.7s ease 0.24s both;
+    }
+    .stat {
+      padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--panel); backdrop-filter: blur(8px); box-shadow: var(--shadow);
+    }
+    .stat strong {
+      display: block; font-family: "Literata", Georgia, serif; font-size: 1.45rem;
+      color: var(--pine-deep); line-height: 1.1;
+    }
+    .stat span { display: block; margin-top: 0.25rem; color: var(--ink-soft); font-size: 0.82rem; }
+    .tree { display: flex; flex-direction: column; gap: 0.7rem; }
+    details.sector {
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-solid);
+      box-shadow: var(--shadow); overflow: hidden; animation: rise 0.7s ease both;
+    }
+    details.sector:nth-of-type(1) { animation-delay: 0.3s; }
+    details.sector:nth-of-type(2) { animation-delay: 0.38s; }
+    details.sector:nth-of-type(3) { animation-delay: 0.46s; }
+    details.sector[open] { border-color: rgba(47, 93, 58, 0.28); }
+    .sector > summary, .job > summary { list-style: none; cursor: pointer; user-select: none; transition: background 0.2s ease; }
+    .sector > summary::-webkit-details-marker, .job > summary::-webkit-details-marker { display: none; }
+    .sector > summary {
+      display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+      gap: 0.85rem; padding: 1.05rem 1.15rem;
+    }
+    .sector > summary:hover, .job > summary:hover { background: rgba(47, 93, 58, 0.04); }
+    .title { font-family: "Literata", Georgia, serif; font-size: 1.2rem; font-weight: 500; }
+    .pct {
+      min-width: 4.2rem; padding: 0.28rem 0.55rem; border-radius: 999px;
+      background: rgba(47, 93, 58, 0.1); color: var(--pine-deep); font-size: 0.85rem; font-weight: 600; text-align: center;
+    }
+    .chevron {
+      width: 1.55rem; height: 1.55rem; display: grid; place-items: center; border-radius: 999px;
+      background: var(--pine-deep); color: #f7faf5; transition: transform 0.25s ease; flex-shrink: 0;
+    }
+    .chevron svg { width: 0.85rem; height: 0.85rem; }
+    details[open] > summary .chevron { transform: rotate(180deg); background: var(--accent); }
+    .body { padding: 0 1.15rem 1.15rem; border-top: 1px solid var(--line); }
+    .note { margin: 0.95rem 0 0.85rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5; }
+    .jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    details.job {
+      border: 1px solid var(--line); border-radius: 12px; background: rgba(232, 239, 230, 0.45); overflow: hidden;
+    }
+    details.job.human-job { border-color: rgba(122, 47, 74, 0.35); background: var(--human-bg); }
+    details.job[open] { background: rgba(232, 239, 230, 0.7); }
+    details.job.human-job[open] { background: rgba(122, 47, 74, 0.08); }
+    .job > summary {
+      display: grid; grid-template-columns: 1fr auto; gap: 0.65rem 0.85rem; padding: 0.8rem 0.9rem; align-items: center;
+    }
+    .job-main { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+    .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .job-name {
+      font-size: 0.95rem; font-weight: 600; line-height: 1.35;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+    }
+    .law-badge {
+      display: inline-block; padding: 0.18rem 0.5rem; border-radius: 999px;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.03em;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .law-badge.yes { background: var(--human); color: #fff7f9; }
+    .law-badge.no {
+      background: rgba(26, 36, 24, 0.1); color: var(--ink-soft);
+      border: 1px solid rgba(26, 36, 24, 0.12);
+    }
+    .job-split { flex-shrink: 0; font-size: 0.75rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+    .job-split b.phys { color: var(--phys); }
+    .job-split b.dig { color: var(--dig); }
+    .bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(26, 36, 24, 0.06); }
+    .bar .phys { background: var(--phys); }
+    .bar .dig { background: var(--dig); }
+    .job .chevron { width: 1.25rem; height: 1.25rem; background: var(--pine); }
+    .job-body { padding: 0 0.9rem 0.9rem; border-top: 1px solid var(--line); }
+    .law-note {
+      margin: 0.7rem 0 0; padding: 0.55rem 0.65rem; border-radius: 8px;
+      background: rgba(26, 36, 24, 0.06); color: var(--ink-soft); font-size: 0.78rem; line-height: 1.4;
+    }
+    .human-job .law-note { background: var(--human-bg); color: var(--human); }
+    .tasks-label {
+      margin: 0.7rem 0 0.45rem; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+    .task {
+      display: grid; grid-template-columns: auto 3.1rem 1fr; gap: 0.45rem;
+      align-items: start; padding: 0.5rem 0.55rem; border-radius: 8px; font-size: 0.84rem; line-height: 1.35;
+    }
+    .task.phys { background: var(--phys-bg); }
+    .task.dig { background: var(--dig-bg); }
+    .tag {
+      margin-top: 0.1rem; padding: 0.12rem 0.4rem; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+    }
+    .task.phys .tag { background: var(--phys); color: #fffaf3; }
+    .task.dig .tag { background: var(--dig); color: #f4fafc; }
+    .weight { margin-top: 0.05rem; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.84rem; text-align: right; }
+    .task.phys .weight { color: var(--phys); }
+    .task.dig .weight { color: var(--dig); }
+    .task-text { display: flex; flex-direction: column; gap: 0.35rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .form-badge {
+      display: inline-flex; padding: 0.14rem 0.45rem; border-radius: 999px;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap;
+    }
+    .form-badge.paper { background: var(--paper); color: #fff7ed; }
+    .form-badge.eok { background: var(--eok); color: #f0fdf4; }
+    .form-badge.material { background: var(--material); color: #fafaf9; }
+    .form-badge.abroad { background: var(--abroad); color: #eff6ff; }
+    .form-badge.pilot { background: var(--pilot); color: #fffbeb; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem 1.25rem; margin-bottom: 1.5rem; animation: rise 0.7s ease both;
+    }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+      font-size: 0.82rem;
+    }
+    .lang {
+      display: inline-flex; padding: 0.2rem; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--panel-solid); gap: 0.15rem;
+    }
+    .lang button {
+      appearance: none; border: 0; background: transparent; cursor: pointer;
+      padding: 0.35rem 0.65rem; border-radius: 999px;
+      font-family: inherit; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.04em; color: var(--ink-soft);
+    }
+    .lang button:hover { color: var(--pine-deep); }
+    .lang button[aria-pressed="true"] {
+      background: var(--pine-deep); color: #f7faf5;
+    }
+    .nav a {
+      color: var(--pine-deep); font-weight: 600; text-decoration: none;
+      border-bottom: 1px solid rgba(47, 93, 58, 0.35);
+    }
+    .nav a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav .here { color: var(--ink-soft); font-weight: 500; border: 0; }
+    .source { margin-top: 1.75rem; color: var(--ink-soft); font-size: 0.78rem; line-height: 1.45; animation: rise 0.7s ease 0.54s both; }
+    .analysis {
+      margin: 0 0 1.75rem; padding: 1.15rem 1.2rem 1.25rem;
+      border: 1px solid rgba(47, 93, 58, 0.22); border-radius: var(--radius);
+      background: var(--panel-solid); box-shadow: var(--shadow); animation: rise 0.7s ease 0.28s both;
+    }
+    .analysis h2 {
+      margin: 0 0 0.45rem; font-family: "Literata", Georgia, serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--pine-deep);
+    }
+    .analysis .where { margin: 0 0 0.9rem; color: var(--ink-soft); font-size: 0.82rem; }
+    .analysis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-bottom: 0.85rem; }
+    .analysis-card { padding: 0.75rem 0.85rem; border-radius: 12px; border: 1px solid var(--line); }
+    .analysis-card.robot { background: rgba(87, 83, 78, 0.1); border-color: rgba(87, 83, 78, 0.25); }
+    .analysis-card.ai { background: var(--dig-bg); border-color: rgba(42, 111, 143, 0.28); }
+    .analysis-card.blocked { background: rgba(154, 52, 18, 0.12); border-color: rgba(154, 52, 18, 0.28); }
+    .analysis-card strong {
+      display: block; font-family: "Literata", Georgia, serif; font-size: 1.55rem; line-height: 1.1;
+    }
+    .analysis-card.robot strong { color: var(--material); }
+    .analysis-card.ai strong { color: var(--dig); }
+    .analysis-card.blocked strong { color: var(--paper); }
+    .analysis-card span { display: block; margin-top: 0.3rem; font-size: 0.78rem; color: var(--ink-soft); line-height: 1.35; }
+    .analysis ul { margin: 0; padding-left: 1.15rem; color: var(--ink-soft); font-size: 0.8rem; line-height: 1.45; }
+    .analysis li { margin-bottom: 0.25rem; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 560px) {
+      .stats, .analysis-grid { grid-template-columns: 1fr; }
+      .sector > summary {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "title chevron" "pct chevron";
+      }
+      .title { grid-area: title; }
+      .pct { grid-area: pct; justify-self: start; }
+      .sector > summary .chevron { grid-area: chevron; }
+      .job-head { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .task { grid-template-columns: auto 2.6rem 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <nav class="nav" aria-label="Secciones">
+        <span class="here" data-i18n="nav_here">Empleo · oficios</span>
+        <a href="ingresos.html" data-i18n="nav_income">Ingresos · 4 grupos</a>
+        <a href="allsports.html" data-i18n="nav_allsports">Allsports</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma / Language / Язык">
+        <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false" title="Русский">RU</button>
+      </div>
+    </div>
+    <p class="eyebrow" data-i18n="eyebrow">Belarús · fuerza laboral</p>
+    <h1 data-i18n="title">Empleo por sector</h1>
+    <p class="lede" data-i18n-html="lede">Solo Belarús. En cada oficio: ¿humano obligatorio? En cada tarea física: forma legal + si ya está <strong>robotizada en otros países</strong> (mientras en Belarús suele seguir siendo humana).</p>
+
+    <div class="legend" aria-label="Leyenda">
+      <span><i class="swatch phys" aria-hidden="true"></i> <span data-i18n="leg_phys">Tarea física</span></span>
+      <span><i class="swatch dig" aria-hidden="true"></i> <span data-i18n="leg_dig">Tarea digital</span></span>
+      <span><i class="swatch human" aria-hidden="true"></i> <span data-i18n="leg_human">Oficio: humano obligatorio</span></span>
+      <span><i class="swatch no-human" aria-hidden="true"></i> <span data-i18n="leg_nohuman">Oficio: no obligatorio</span></span>
+      <span><i class="swatch paper" aria-hidden="true"></i> <span data-i18n="leg_paper">Papel/presencia exigidos</span></span>
+      <span><i class="swatch eok" aria-hidden="true"></i> <span data-i18n="leg_eok">Electrónico permitido</span></span>
+      <span><i class="swatch material" aria-hidden="true"></i> <span data-i18n="leg_mat">Trabajo material</span></span>
+      <span><i class="swatch abroad" aria-hidden="true"></i> <span data-i18n="leg_abroad">Robotizada en otros países</span></span>
+      <span><i class="swatch pilot" aria-hidden="true"></i> <span data-i18n="leg_pilot">Robótica en pilotos / nicho</span></span>
+    </div>
+
+    <div class="stats" aria-label="Resumen de empleo">
+      <div class="stat"><strong>9,48%</strong><span data-i18n="stat_agri">Agricultura</span></div>
+      <div class="stat"><strong>31,06%</strong><span data-i18n="stat_ind">Industria / producción</span></div>
+      <div class="stat"><strong>59,46%</strong><span data-i18n="stat_srv">Servicios</span></div>
+    </div>
+
+    <section class="analysis" aria-label="Exposición a robótica e IA en Belarús">
+      <h2 data-i18n="analysis_h">Exposición estimada · Belarús</h2>
+      <p class="where" data-i18n-html="analysis_where">Solo Belarús. Exposición del <em>contenido de tareas</em>, no “% de empleos que desaparecen”.</p>
+      <div class="analysis-grid">
+        <div class="analysis-card robot">
+          <strong>~66%</strong>
+          <span data-i18n-html="card_robot">Robótica / automatización<br>tareas de trabajo material</span>
+        </div>
+        <div class="analysis-card ai">
+          <strong>~28%</strong>
+          <span data-i18n-html="card_ai">IA<br>tareas digitales + electrónico permitido</span>
+        </div>
+        <div class="analysis-card blocked">
+          <strong>~6%</strong>
+          <span data-i18n-html="card_blocked">Bloqueado por forma legal<br>papel / presencia exigidos</span>
+        </div>
+      </div>
+      <ul>
+        <li data-i18n="li1">Del tramo expuesto (robot + IA ≈ 94%): ~70% robótica/automatización · ~30% IA.</li>
+        <li data-i18n="li2">Método: sectores 9,48 / 31,06 / 59,46; oficios con peso igual dentro de cada sector.</li>
+        <li data-i18n="li3">Con pesos tipo Belstat, la IA bajaría hacia ~15–20% y la robótica subiría un poco.</li>
+        <li data-i18n="li4">~14 pp: tareas materiales en oficios “Sí · humano obligatorio” (robot puede ayudar; el puesto legal sigue siendo de persona).</li>
+        <li data-i18n="li5">Marca azul oscuro = ya robotizada a escala en otros países; ámbar = solo pilotos/nicho.</li>
+      </ul>
+    </section>
+
+    <section class="tree" aria-label="Sectores de empleo">
+      <details class="sector">
+        <summary>
+          <span class="title" data-i18n="sec_agri">Agricultura</span>
+          <span class="pct">9,48%</span>
+          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="body">
+          <p class="note" data-i18n="note_agri">Oficios. En tareas físicas: forma legal + gap de robótica vs otros países.</p>
+          <ul class="jobs">
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Trabajador de campo / cultivo</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 92%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 8%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 92%, digital 8%">
+                      <span class="phys" style="width:92%"></span><span class="dig" style="width:8%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Preparar y labrar el suelo</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Sembrar, plantar y trasplantar</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Desmalezar, regar y aplicar fertilizantes/agroquímicos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Cosechar y cargar producto</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Mantener herramientas y cercos en el lote</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Clasificar y empacar producto en finca</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Registrar datos en app o planilla (si existe)</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Ganadería / cuidado animal</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 92%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 8%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 92%, digital 8%">
+                      <span class="phys" style="width:92%"></span><span class="dig" style="width:8%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Alimentar y abrevar animales</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Limpiar establos y manejar estiércol</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">28%</span><span class="task-text"><span class="task-name" data-tr>Ordeñar (manual o con equipo en sala)</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Mover, marcar y cuidar sanidad básica del ganado</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Retirar y acarrear leche / productos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Anotar partos/producción en sistema o planilla</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Operador de maquinaria agrícola</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 92%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 8%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 92%, digital 8%">
+                      <span class="phys" style="width:92%"></span><span class="dig" style="width:8%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">40%</span><span class="task-text"><span class="task-name" data-tr>Conducir tractor, cosechadora u otro equipo en el campo</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Enganchar implementos y ajustar maquinaria</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Repostar, engrasar y reparar fallas mecánicas básicas</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Cargar/descargar grano o insumos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Monitorear trabajo de máquinas en el lote</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Usar pantallas/GPS de a bordo si la máquina lo tiene</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Silvicultura / forestal</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 92%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 8%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 92%, digital 8%">
+                      <span class="phys" style="width:92%"></span><span class="dig" style="width:8%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">32%</span><span class="task-text"><span class="task-name" data-tr>Talar, desramar y apilar madera</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Plantar y cuidar regeneración forestal</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Patrullar y prevenir incendios en terreno</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Operar motosierra o maquinaria forestal</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">6%</span><span class="task-text"><span class="task-name" data-tr>Arrastre y carga de rollizos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Reportar coordenadas o volúmenes en sistema</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Pesca y acuicultura</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 90%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 10%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 90%, digital 10%">
+                      <span class="phys" style="width:90%"></span><span class="dig" style="width:10%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">30%</span><span class="task-text"><span class="task-name" data-tr>Capturar, redes, manejo de embarcación o estanques</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">28%</span><span class="task-text"><span class="task-name" data-tr>Alimentar peces y limpiar instalaciones</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Clasificar, conservar y cargar producto</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Controlar oxígeno/calidad de agua en estanques</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Registrar lotes o stock en planilla/sistema</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job human-job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Agrónomo / veterinario</span><span class="law-badge yes" data-i18n="badge_yes" data-i18n-title="title_human" title="La ley exige que este oficio lo cubra una persona">Sí · humano obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 74%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 26%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 74%, digital 26%">
+                      <span class="phys" style="width:74%"></span><span class="dig" style="width:26%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  <p class="law-note" data-tr-html>Sí: el oficio sigue siendo de persona cualificada. Inspeccionar cultivos por cámara/dron + IA de imagen ya está desplegado en otros países (a menudo sin tocar la planta); en Belarús suele seguir haciéndolo una persona en el lote. Animales: la visión ayuda, pero mucho diagnóstico sigue siendo presencial.</p>
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Inspeccionar cultivos (incluye visión por cámara/dron + IA)</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Sensores/drones en el mundo físico; el análisis puede ser IA">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países: drones, satélite y computer vision detectan estrés, plagas y daño sin tocar la planta">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Inspeccionar animales en el lugar</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Cámaras/IA ayudan (cojera, temperatura), pero el examen clínico suele seguir siendo presencial">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Tomar muestras de suelo, planta o tejido</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Aplicar o supervisar tratamientos y vacunas</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Redactar actas e informes con firma profesional</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Cargar resultados o recomendaciones en sistema interno</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Consultar fichas o normas en PC</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Administración de explotaciones</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 52%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 48%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 52%, digital 48%">
+                      <span class="phys" style="width:52%"></span><span class="dig" style="width:48%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Archivar contratos, facturas y libros en papel</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Tramitar permisos y sellos ante organismos</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Recibir proveedores y controlar entregas en predio</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Supervisar personal en el establecimiento</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">28%</span><span class="task-text"><span class="task-name" data-tr>Llevar contabilidad o nómina en software</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Enviar reportes por correo / portal</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sector">
+        <summary>
+          <span class="title" data-i18n="sec_ind">Industria / producción</span>
+          <span class="pct">31,06%</span>
+          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="body">
+          <p class="note" data-i18n="note_ind">Aquí está el mayor gap: línea, soldadura, CNC, paletizado y almacén ya muy robotizados afuera.</p>
+          <ul class="jobs">
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Operario de línea / manufactura</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 88%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 12%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 88%, digital 12%">
+                      <span class="phys" style="width:88%"></span><span class="dig" style="width:12%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">28%</span><span class="task-text"><span class="task-name" data-tr>Operar máquina o puesto de ensamblaje en planta</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Alimentar materiales y retirar piezas</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Control visual/táctil de calidad</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Empaque, paletizado y etiquetado de producto</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Atender CNC / cargar y descargar máquina</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Limpiar puesto y seguir normas de seguridad en taller</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Marcar producción en terminal MES/escáner</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Soldador, mecánico, herrero industrial</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 86%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 14%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 86%, digital 14%">
+                      <span class="phys" style="width:86%"></span><span class="dig" style="width:14%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">32%</span><span class="task-text"><span class="task-name" data-tr>Soldar, cortar y mecanizar piezas</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Montar y ajustar conjuntos mecánicos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Reparar fallas en equipos de planta</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Pintura / recubrimiento industrial</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Leer planos en papel / banco de trabajo</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Consultar planos o órdenes en pantalla</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Operario químico / fertilizantes / fibras</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 82%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 18%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 82%, digital 18%">
+                      <span class="phys" style="width:82%"></span><span class="dig" style="width:18%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">24%</span><span class="task-text"><span class="task-name" data-tr>Operar válvulas, bombas y líneas en planta</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Tomar muestras y hacer controles de proceso en sitio</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Cargar/descargar materias primas y producto</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Envasado y paletizado de producto químico</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Cumplir rondas de seguridad e higiene industrial</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Monitorear parámetros en sala de control / DCS</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Minería y canteras</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 90%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 10%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 90%, digital 10%">
+                      <span class="phys" style="width:90%"></span><span class="dig" style="width:10%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">28%</span><span class="task-text"><span class="task-name" data-tr>Perforar, volar o extraer material</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">26%</span><span class="task-text"><span class="task-name" data-tr>Operar pala, camión o cinta en cantera</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Clasificar y acopiar mineral/árido</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Mantenimiento pesado de equipos en terreno</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Transporte interno de material (haul)</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Reportar tonelaje o turnos en sistema</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Energía, gas, agua, residuos</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 82%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 18%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 82%, digital 18%">
+                      <span class="phys" style="width:82%"></span><span class="dig" style="width:18%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Inspeccionar y mantener transformadores, tuberías, bombas</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Intervenir fallas en subestaciones o redes</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Operar equipos en planta (turnos en sitio)</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Completar bitácoras y permisos de trabajo en papel</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Inspección de líneas / ductos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Supervisar SCADA / telemetría</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">6%</span><span class="task-text"><span class="task-name" data-tr>Abrir órdenes de trabajo en GMAO</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Construcción (obra)</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 90%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 10%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 90%, digital 10%">
+                      <span class="phys" style="width:90%"></span><span class="dig" style="width:10%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">28%</span><span class="task-text"><span class="task-name" data-tr>Albañilería, encofrado, hormigón, acabados</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">24%</span><span class="task-text"><span class="task-name" data-tr>Instalar estructuras, cañerías o cableado en obra</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Operar grúa, excavadora u andamios</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Leer planos impresos y marcar obra</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Movimiento de tierra y nivelación</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Registrar avance o asistencia en app de obra</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Ingeniero / técnico de planta</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 68%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 32%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 68%, digital 32%">
+                      <span class="phys" style="width:68%"></span><span class="dig" style="width:32%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Recorrer planta y diagnosticar fallas en sitio</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Supervisar montajes, pruebas y puesta en marcha</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Firmar protocolos y actas con responsabilidad personal</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Inspección con sensores / mediciones en campo</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Diseñar o modificar en CAD</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Analizar datos de proceso / informes en PC</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Oficina industrial (RR.HH., almacén, planificación)</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 62%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 38%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 62%, digital 38%">
+                      <span class="phys" style="width:62%"></span><span class="dig" style="width:38%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  <p class="law-note" data-tr-html>Legajos: restricciones de forma (contrato laboral, libreta). Almacén: muy robotizado en otros países.</p>
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Archivar legajos laborales y contratos en papel / firmas</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Recibir y despachar mercadería en almacén</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Controlar inventarios con conteo físico</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Picking / preparación de pedidos internos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Reuniones y coordinación presencial en fábrica</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Cargar nómina, pedidos o stock en ERP</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Planificar producción en sistema</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sector">
+        <summary>
+          <span class="title" data-i18n="sec_srv">Servicios</span>
+          <span class="pct">59,46%</span>
+          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="body">
+          <p class="note" data-i18n="note_srv">Logística, limpieza comercial y parte de cocina ya tienen robótica afuera; docente/salud/conductor siguen humanos.</p>
+          <ul class="jobs">
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Comercio minorista / mayorista</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 84%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 16%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 84%, digital 16%">
+                      <span class="phys" style="width:84%"></span><span class="dig" style="width:16%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">26%</span><span class="task-text"><span class="task-name" data-tr>Atender clientes en mostrador</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Reponer góndolas y ordenar mercadería</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Recibir camiones y controlar bultos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Manejar efectivo y tickets impresos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Mover mercadería en depósito de tienda</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Cobrar / facturar en caja o POS</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">6%</span><span class="task-text"><span class="task-name" data-tr>Consultar stock o precios en sistema</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Reparación de vehículos y maquinaria</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 90%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 10%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 90%, digital 10%">
+                      <span class="phys" style="width:90%"></span><span class="dig" style="width:10%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Diagnosticar fallas en el vehículo/máquina</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">42%</span><span class="task-text"><span class="task-name" data-tr>Desarmar, reparar y reemplazar piezas</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Probar en taller o en ruta</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Lavado / preparación del vehículo</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Usar escáner OBD / software de diagnóstico</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job human-job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Docente</span><span class="law-badge yes" data-i18n="badge_yes" data-i18n-title="title_human" title="La ley exige que este oficio lo cubra una persona">Sí · humano obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 80%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 20%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 80%, digital 20%">
+                      <span class="phys" style="width:80%"></span><span class="dig" style="width:20%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">40%</span><span class="task-text"><span class="task-name" data-tr>Dictar clase en el aula</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Corregir exámenes y cuadernos en papel</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Reuniones con padres y vigilancia en el establecimiento</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Completar libros de clase / actas físicas</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Cargar notas o asistencia en e-diario</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Preparar material en PC / proyectar</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job human-job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Personal de salud / cuidado</span><span class="law-badge yes" data-i18n="badge_yes" data-i18n-title="title_human" title="La ley exige que este oficio lo cubra una persona">Sí · humano obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 82%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 18%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 82%, digital 18%">
+                      <span class="phys" style="width:82%"></span><span class="dig" style="width:18%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">26%</span><span class="task-text"><span class="task-name" data-tr>Atender y examinar pacientes en persona</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">26%</span><span class="task-text"><span class="task-name" data-tr>Realizar procedimientos, curaciones, cuidados</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Administrar medicación y movilizar pacientes</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Completar historia clínica o recetas en papel (cuando aplica)</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Traslado interno de pacientes / camillas</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Registrar en historia clínica electrónica</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Pedir estudios / turnos en sistema hospitalario</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job human-job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Conductor</span><span class="law-badge yes" data-i18n="badge_yes" data-i18n-title="title_human" title="La ley exige que este oficio lo cubra una persona">Sí · humano obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 90%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 10%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 90%, digital 10%">
+                      <span class="phys" style="width:90%"></span><span class="dig" style="width:10%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  <p class="law-note" data-tr-html>Pilotos de vehículos autónomos existen (EE.UU., China, etc.); en Belarús el oficio sigue exigiendo conductor persona.</p>
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">80%</span><span class="task-text"><span class="task-name" data-tr>Conducir camión, bus o furgón</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Controlar el vehículo y la carga en ruta</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Usar GPS / app de despacho</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Operario de logística / almacén</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 84%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 16%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 84%, digital 16%">
+                      <span class="phys" style="width:84%"></span><span class="dig" style="width:16%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">30%</span><span class="task-text"><span class="task-name" data-tr>Cargar, descargar y acomodar mercadería</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Picking y sorting de pedidos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Paletizado y stretch-wrapping</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Entregar paquetes / firmar remitos</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Mover pallets con zorra / apilador</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Usar app de despacho o escáner</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">6%</span><span class="task-text"><span class="task-name" data-tr>Confirmar entregas en sistema</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Hotelería, cocina y gastronomía</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 86%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 14%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 86%, digital 14%">
+                      <span class="phys" style="width:86%"></span><span class="dig" style="width:14%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">28%</span><span class="task-text"><span class="task-name" data-tr>Cocinar, servir y lavar</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Limpiar habitaciones y áreas comunes</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Recibir huéspedes en mostrador</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Fritura / estaciones repetitivas de cocina</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Lavado industrial de vajilla / ropa</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Cargar reservas o comandas en PMS/POS</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job human-job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Funcionario / administración pública</span><span class="law-badge yes" data-i18n="badge_yes" data-i18n-title="title_human" title="La ley exige que este oficio lo cubra una persona">Sí · humano obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 70%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 30%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 70%, digital 30%">
+                      <span class="phys" style="width:70%"></span><span class="dig" style="width:30%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Recibir ciudadanos en ventanilla</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">26%</span><span class="task-text"><span class="task-name" data-tr>Revisar, sellar y archivar expedientes en papel</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Firmar resoluciones y circulares físicas</span><span class="badge-row"><span class="form-badge eok" data-i18n="form_eok" data-i18n-title="title_eok" title="La ley permite forma electrónica">Electrónico permitido</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Reuniones y trabajo presencial en oficina</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Cargar datos en sistemas estatales</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Procesar solicitudes de portales e-gov</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Oficinista / contable / secretaría</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 42%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 58%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 42%, digital 58%">
+                      <span class="phys" style="width:42%"></span><span class="dig" style="width:58%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Imprimir, firmar, sellar y archivar documentos</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Entregar/retirar papelería en otras oficinas o bancos</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Atender visitas y teléfono en la oficina</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">32%</span><span class="task-text"><span class="task-name" data-tr>Contabilizar en 1C u otro software</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Redactar y enviar correos / documentos electrónicos</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Cargar facturas o declaraciones en portales</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Empleado de banca / seguros</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 52%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 48%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 52%, digital 48%">
+                      <span class="phys" style="width:52%"></span><span class="dig" style="width:48%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  <p class="law-note" data-tr-html>Cajeros automáticos / cash recycler ya sustituyen parte de caja en otros países.</p>
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Atender clientes en sucursal</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Verificar identidad y firmar contratos en papel</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Manejar efectivo / caja</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Procesar y archivar documentación de clientes</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">26%</span><span class="task-text"><span class="task-name" data-tr>Operar core bancario / pólizas en sistema</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">14%</span><span class="task-text"><span class="task-name" data-tr>Procesar transferencias y pagos electrónicos</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Revisar alertas y reportes de compliance en pantalla</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Telecomunicaciones</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 72%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 28%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 72%, digital 28%">
+                      <span class="phys" style="width:72%"></span><span class="dig" style="width:28%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">40%</span><span class="task-text"><span class="task-name" data-tr>Instalar y reparar cableado, antenas, módems en domicilio/poste</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Mantener equipos en sitios de red</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Inspección de infraestructura con drones</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Configurar equipos remotamente / NOC</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Abrir y cerrar tickets en sistema de soporte</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Comercio electrónico</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 32%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 68%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 32%, digital 68%">
+                      <span class="phys" style="width:32%"></span><span class="dig" style="width:68%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Publicar y actualizar catálogo online</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">22%</span><span class="task-text"><span class="task-name" data-tr>Gestionar pedidos y pagos en plataforma</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Atender clientes por chat / email / CRM</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Analizar métricas de venta en paneles</span><span class="badge-row"></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">16%</span><span class="task-text"><span class="task-name" data-tr>Coordinar o preparar envíos en depósito</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Fotografiar productos / manejar muestras</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">6%</span><span class="task-text"><span class="task-name" data-tr>Embalaje de pedidos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>IT / software</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 10%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 90%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 10%, digital 90%">
+                      <span class="phys" style="width:10%"></span><span class="dig" style="width:90%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">35%</span><span class="task-text"><span class="task-name" data-tr>Escribir y revisar código</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">20%</span><span class="task-text"><span class="task-name" data-tr>Desplegar, monitorear y depurar sistemas</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">15%</span><span class="task-text"><span class="task-name" data-tr>Diseñar interfaces, APIs o bases de datos</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Reuniones y coordinación por herramientas remotas</span><span class="badge-row"></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Documentar en wiki / tickets</span><span class="badge-row"></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">10%</span><span class="task-text"><span class="task-name" data-tr>Ir a la oficina / firmar papeles laborales ocasionales</span><span class="badge-row"><span class="form-badge paper" data-i18n="form_paper" data-i18n-title="title_paper" title="La norma exige papel y/o presencia">Papel/presencia exigidos</span></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job human-job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Seguridad (vigilancia)</span><span class="law-badge yes" data-i18n="badge_yes" data-i18n-title="title_human" title="La ley exige que este oficio lo cubra una persona">Sí · humano obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 88%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 12%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 88%, digital 12%">
+                      <span class="phys" style="width:88%"></span><span class="dig" style="width:12%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  <p class="law-note" data-tr-html>Cámaras + analítica y torniquetes automáticos reducen patrulla humana en otros países; el oficio autorizado sigue existiendo.</p>
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">70%</span><span class="task-text"><span class="task-name" data-tr>Vigilar accesos y patrullar instalaciones</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Control de acceso en puerta / torniquete</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">12%</span><span class="task-text"><span class="task-name" data-tr>Fichar ingreso o reportar incidente en app</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="job">
+                <summary>
+                  <div class="job-main">
+                    <div class="job-head">
+                      <span class="job-name"><span data-tr>Limpieza y servicios personales</span><span class="law-badge no" data-i18n="badge_no" data-i18n-title="title_nohuman" title="La ley no exige que este oficio lo cubra un humano">No obligatorio</span></span>
+                      <span class="job-split"><b class="phys"><span data-i18n="split_phys">físico</span> 94%</b> · <b class="dig"><span data-i18n="split_dig">digital</span> 6%</b></span>
+                    </div>
+                    <div class="bar" role="img" aria-label="físico 94%, digital 6%">
+                      <span class="phys" style="width:94%"></span><span class="dig" style="width:6%"></span>
+                    </div>
+                  </div>
+                  <span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </summary>
+                <div class="job-body">
+                  
+                  <p class="tasks-label" data-i18n="tasks_label">Tareas · % · forma legal · ¿robotizada en otros países?</p>
+                  <ul class="tasks">
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">40%</span><span class="task-text"><span class="task-name" data-tr>Limpiar, lavar y mantener espacios</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">18%</span><span class="task-text"><span class="task-name" data-tr>Limpieza de pisos en grandes superficies</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge abroad" data-i18n="form_abroad" data-i18n-title="title_abroad" title="En otros países esta tarea ya se hace con robots/automatización a escala; en Belarús suele seguir siendo humana">Robotizada en otros países</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">28%</span><span class="task-text"><span class="task-name" data-tr>Peluquería, cuidado personal u oficios a domicilio</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span></span></span></li>
+                    <li class="task phys"><span class="tag" data-i18n="tag_phys">Físico</span><span class="weight">8%</span><span class="task-text"><span class="task-name" data-tr>Recolección y traslado de residuos internos</span><span class="badge-row"><span class="form-badge material" data-i18n="form_mat" data-i18n-title="title_mat" title="Trabajo material/corporal">Trabajo material</span><span class="form-badge pilot" data-i18n="form_pilot" data-i18n-title="title_pilot" title="Existen robots/pilotos en otros países, aún no masivo">Robótica en pilotos / nicho</span></span></span></li>
+                    <li class="task dig"><span class="tag" data-i18n="tag_dig">Digital</span><span class="weight">6%</span><span class="task-text"><span class="task-name" data-tr>Reportar incidencias / stock de insumos en app</span><span class="badge-row"></span></span></li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <p class="source" data-i18n-html="source">✓ Empleo por sector: 9,48% · 31,06% · 59,46% (CIA World Factbook). País: solo Belarús.
+      ✓ Forma legal: Ley 113-Z; art. 29-1 TK; libreta laboral en papel.
+      ✓ Gap robótico: densidad líderes (p. ej. Corea ~1.220, Alemania ~449 robots/10.000 en manufactura) vs meta Belarús ~100/10.000 al 2030 (IFR / decreto de estímulo a la robotización).
+      ? Marcas “robotizada en otros países” / pilotos: criterio de adopción observada en mercados avanzados, no inventario de plantas bielorrusas.</p>
+  </main>
+  <script src="empleo-i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Allsports · análisis de negocio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e8efe6; --bg-deep: #d5e0d2; --ink: #1a2418; --ink-soft: #4a5746;
+      --panel: rgba(255, 252, 247, 0.82); --panel-solid: #fffaf3;
+      --line: rgba(26, 36, 24, 0.12); --accent: #b42318;
+      --pine: #2f5d3a; --pine-deep: #1e3d26;
+      --ok: #166534; --warn: #9a3412; --info: #1e3a5f;
+      --a: #a8d4e0; --b: #e5d4a8; --c: #e8b4c4; --d: #b8c5dd;
+      --shadow: 0 18px 40px rgba(30, 61, 38, 0.08); --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(47, 93, 58, 0.18), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(42, 111, 143, 0.1), transparent 45%),
+        linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 100%);
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    main { position: relative; width: min(820px, calc(100% - 2rem)); margin: 0 auto; padding: 3.5rem 0 4.5rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem 1.25rem; margin-bottom: 1.5rem; animation: rise 0.7s ease both;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: 0.82rem; }
+    .nav a {
+      color: var(--pine-deep); font-weight: 600; text-decoration: none;
+      border-bottom: 1px solid rgba(47, 93, 58, 0.35);
+    }
+    .nav a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav .here { color: var(--ink-soft); font-weight: 500; border: 0; }
+    .lang {
+      display: inline-flex; padding: 0.2rem; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--panel-solid); gap: 0.15rem;
+    }
+    .lang button {
+      appearance: none; border: 0; background: transparent; cursor: pointer;
+      padding: 0.35rem 0.65rem; border-radius: 999px;
+      font-family: inherit; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.04em; color: var(--ink-soft);
+    }
+    .lang button:hover { color: var(--pine-deep); }
+    .lang button[aria-pressed="true"] {
+      background: var(--pine-deep); color: #f7faf5;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.55rem; margin: 0 0 0.9rem;
+      color: var(--pine); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      animation: rise 0.7s ease 0.05s both;
+    }
+    .eyebrow::before { content: ""; width: 1.4rem; height: 2px; background: var(--accent); }
+    h1 {
+      margin: 0 0 0.65rem; font-family: "Literata", Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+      animation: rise 0.7s ease 0.1s both;
+    }
+    .lede {
+      margin: 0 0 1.5rem; max-width: 46rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.55;
+      animation: rise 0.7s ease 0.16s both;
+    }
+    .ep {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.15rem; height: 1.15rem; margin-right: 0.25rem; border-radius: 4px;
+      font-size: 0.7rem; font-weight: 800; vertical-align: middle;
+    }
+    .ep.ok { background: rgba(22, 101, 52, 0.15); color: var(--ok); }
+    .ep.inf { background: rgba(30, 58, 95, 0.12); color: var(--info); }
+    .ep.q { background: rgba(154, 52, 18, 0.12); color: var(--warn); }
+    .legend-ep {
+      display: flex; flex-wrap: wrap; gap: 0.65rem 1.1rem; margin: -0.5rem 0 1.5rem;
+      color: var(--ink-soft); font-size: 0.78rem; animation: rise 0.7s ease 0.18s both;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin-bottom: 1.5rem;
+      animation: rise 0.7s ease 0.22s both;
+    }
+    .stat {
+      padding: 0.85rem 0.9rem; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--panel); backdrop-filter: blur(8px); box-shadow: var(--shadow);
+    }
+    .stat strong {
+      display: block; font-family: "Literata", Georgia, serif; font-size: 1.25rem; line-height: 1.15; color: var(--pine-deep);
+    }
+    .stat span { display: block; margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.74rem; line-height: 1.35; }
+    .panel {
+      margin: 0 0 1.15rem; padding: 1.15rem 1.2rem 1.25rem;
+      border: 1px solid rgba(47, 93, 58, 0.22); border-radius: var(--radius);
+      background: var(--panel-solid); box-shadow: var(--shadow);
+      animation: rise 0.7s ease both;
+    }
+    .panel h2 {
+      margin: 0 0 0.45rem; font-family: "Literata", Georgia, serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--pine-deep);
+    }
+    .panel .where { margin: 0 0 0.9rem; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.45; }
+    .panel p, .panel li { font-size: 0.9rem; line-height: 1.5; }
+    .panel ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .panel li { margin-bottom: 0.35rem; }
+    .flow {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0.5rem; align-items: stretch;
+      margin: 0.75rem 0 0.25rem;
+    }
+    .flow-box {
+      padding: 0.85rem 0.8rem; border-radius: 12px; border: 1px solid var(--line); font-size: 0.82rem; line-height: 1.4;
+    }
+    .flow-box strong { display: block; font-size: 0.78rem; margin-bottom: 0.35rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .flow-box.a { background: rgba(168, 212, 224, 0.35); }
+    .flow-box.b { background: rgba(229, 212, 168, 0.4); }
+    .flow-box.c { background: rgba(184, 197, 221, 0.4); }
+    .flow-arrow {
+      display: grid; place-items: center; color: var(--pine-deep); font-weight: 700; font-size: 1.1rem;
+    }
+    .tiers {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 0.75rem;
+    }
+    .tier {
+      padding: 0.7rem 0.55rem; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(232, 239, 230, 0.5); text-align: center;
+    }
+    .tier strong {
+      display: block; font-family: "Literata", Georgia, serif; font-size: 0.95rem; color: var(--pine-deep);
+    }
+    .tier span { display: block; margin-top: 0.3rem; font-size: 0.72rem; color: var(--ink-soft); line-height: 1.35; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .mini {
+      padding: 0.85rem 0.9rem; border-radius: 12px; border: 1px solid var(--line); background: rgba(232, 239, 230, 0.4);
+    }
+    .mini h3 {
+      margin: 0 0 0.45rem; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .mini ul { margin: 0; padding-left: 1.05rem; font-size: 0.84rem; }
+    .callout {
+      margin: 0.85rem 0 0; padding: 0.75rem 0.85rem; border-radius: 10px;
+      background: rgba(154, 52, 18, 0.08); border: 1px solid rgba(154, 52, 18, 0.18);
+      font-size: 0.84rem; line-height: 1.45; color: var(--warn);
+    }
+    .callout.ok {
+      background: rgba(22, 101, 52, 0.08); border-color: rgba(22, 101, 52, 0.18); color: var(--ok);
+    }
+    .callout.info {
+      background: rgba(30, 58, 95, 0.08); border-color: rgba(30, 58, 95, 0.18); color: var(--info);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 0.65rem 0.7rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top;
+    }
+    th {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-soft);
+    }
+    .source {
+      margin-top: 1.75rem; color: var(--ink-soft); font-size: 0.78rem; line-height: 1.5;
+      animation: rise 0.7s ease 0.5s both;
+    }
+    .source a { color: var(--pine-deep); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 700px) {
+      .stats, .tiers { grid-template-columns: 1fr 1fr; }
+      .two, .flow { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); padding: 0.25rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <nav class="nav" aria-label="Nav">
+        <a href="index.html" data-i18n="nav_jobs">Empleo</a>
+        <a href="ingresos.html" data-i18n="nav_income">Ingresos</a>
+        <span class="here">Allsports</span>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+
+    <p class="eyebrow" data-i18n="eyebrow">Belarús · marketplace deportivo B2B</p>
+    <h1>Allsports</h1>
+    <p class="lede" data-i18n-html="lede"></p>
+    <div class="legend-ep" data-i18n-aria="legend_aria">
+      <span><i class="ep ok" aria-hidden="true">✓</i> <span data-i18n="leg_ok">Dato público / documentado</span></span>
+      <span><i class="ep inf" aria-hidden="true">~</i> <span data-i18n="leg_inf">Inferencia razonable</span></span>
+      <span><i class="ep q" aria-hidden="true">?</i> <span data-i18n="leg_q">Desconocido / débil</span></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>800+</strong>
+        <span data-i18n-html="stat1"></span>
+      </div>
+      <div class="stat">
+        <strong>5</strong>
+        <span data-i18n-html="stat2"></span>
+      </div>
+      <div class="stat">
+        <strong>~200+</strong>
+        <span data-i18n-html="stat3"></span>
+      </div>
+      <div class="stat">
+        <strong>?</strong>
+        <span data-i18n-html="stat4"></span>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2 data-i18n="h_what">Qué es</h2>
+      <p class="where" data-i18n-html="what_where"></p>
+      <p data-i18n-html="what_p1"></p>
+      <p data-i18n-html="what_p2"></p>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="h_model">Modelo de negocio</h2>
+      <p class="where" data-i18n="model_where"></p>
+      <div class="flow" data-i18n-aria="flow_aria">
+        <div class="flow-box a">
+          <strong data-i18n="flow_a_t">Empresa (paga)</strong>
+          <span data-i18n="flow_a_b">HR compra N abonos. Un contrato, una factura. Beneficio para empleados.</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-box b">
+          <strong>Allsports</strong>
+          <span data-i18n="flow_b_b">App, red de objetos, tarifas, soporte, docs. Cobra la suscripción.</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-box c">
+          <strong data-i18n="flow_c_t">Club / estudio</strong>
+          <span data-i18n-html="flow_c_b"></span>
+        </div>
+      </div>
+      <ul>
+        <li data-i18n-html="model_li1"></li>
+        <li data-i18n-html="model_li2"></li>
+        <li data-i18n-html="model_li3"></li>
+        <li data-i18n-html="model_li4"></li>
+      </ul>
+      <div class="callout info" data-i18n-html="model_callout"></div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="h_tiers">Productos / tarifas</h2>
+      <p class="where" data-i18n-html="tiers_where"></p>
+      <div class="tiers">
+        <div class="tier"><strong>Lite</strong><span data-i18n-html="tier_lite"></span></div>
+        <div class="tier"><strong>Region</strong><span data-i18n-html="tier_region"></span></div>
+        <div class="tier"><strong>Classic</strong><span data-i18n-html="tier_classic"></span></div>
+        <div class="tier"><strong>Premium</strong><span data-i18n-html="tier_premium"></span></div>
+        <div class="tier"><strong>VIP</strong><span data-i18n-html="tier_vip"></span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="h_clients">Quiénes son los clientes</h2>
+      <p class="where" data-i18n-html="clients_where"></p>
+      <div class="two">
+        <div class="mini">
+          <h3 data-i18n="pay_h">Quién paga (B2B)</h3>
+          <ul>
+            <li data-i18n-html="pay_li1"></li>
+            <li data-i18n-html="pay_li2"></li>
+            <li data-i18n-html="pay_li3"></li>
+            <li data-i18n-html="pay_li4"></li>
+            <li data-i18n-html="pay_li5"></li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h3 data-i18n="use_h">Quién usa (empleado)</h3>
+          <ul>
+            <li data-i18n-html="use_li1"></li>
+            <li data-i18n-html="use_li2"></li>
+            <li data-i18n-html="use_li3"></li>
+            <li data-i18n-html="use_li4"></li>
+            <li data-i18n-html="use_li5"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout ok" style="margin-top:0.85rem" data-i18n-html="clients_fit"></div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="h_partners">Partners (oferta)</h2>
+      <ul>
+        <li data-i18n-html="par_li1"></li>
+        <li data-i18n-html="par_li2"></li>
+        <li data-i18n-html="par_li3"></li>
+        <li data-i18n-html="par_li4"></li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="h_rev">Ingresos: lo que se puede (y no) decir</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_q">Pregunta</th>
+              <th data-i18n="th_a">Respuesta</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="rq1">¿Facturación anual?</td>
+              <td data-i18n="ra1">No publicada</td>
+              <td><i class="ep q">?</i></td>
+            </tr>
+            <tr>
+              <td data-i18n="rq2">¿Precio B2B por plaza?</td>
+              <td data-i18n="ra2">Cotización a medida (sales)</td>
+              <td><i class="ep q">?</i></td>
+            </tr>
+            <tr>
+              <td data-i18n="rq3">¿Ancla de precio B2C?</td>
+              <td data-i18n-html="ra3"></td>
+              <td data-i18n-html="rm3"></td>
+            </tr>
+            <tr>
+              <td data-i18n="rq4">¿Escala de clientes?</td>
+              <td data-i18n="ra4">Centenas de empresas (200+ en 2021)</td>
+              <td data-i18n-html="rm4"></td>
+            </tr>
+            <tr>
+              <td data-i18n="rq5">¿Orden de magnitud teórico?</td>
+              <td data-i18n="ra5">Si 5 000 abonos × ~150 BYN × 12 ≈ 9 M BYN/año brutos — solo escenario, no dato</td>
+              <td data-i18n-html="rm5"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="where" style="margin:0.85rem 0 0" data-i18n-html="rev_note"></p>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="h_swot">Fortalezas y riesgos</h2>
+      <div class="two">
+        <div class="mini">
+          <h3 data-i18n="pro_h">A favor</h3>
+          <ul>
+            <li data-i18n="pro1"></li>
+            <li data-i18n="pro2"></li>
+            <li data-i18n="pro3"></li>
+            <li data-i18n="pro4"></li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h3 data-i18n="con_h">En contra / frágil</h3>
+          <ul>
+            <li data-i18n="con1"></li>
+            <li data-i18n="con2"></li>
+            <li data-i18n="con3"></li>
+            <li data-i18n="con4"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="h_why">Por qué te puede importar</h2>
+      <ul>
+        <li data-i18n-html="why1"></li>
+        <li data-i18n-html="why2"></li>
+        <li data-i18n-html="why3"></li>
+      </ul>
+    </section>
+
+    <p class="source">
+      <span data-i18n-html="source"></span>
+      <br />
+      <a href="ingresos.html" data-i18n="link_income">Ingresos Belarús</a> ·
+      <a href="index.html" data-i18n="link_jobs">Empleo</a>
+    </p>
+  </main>
+  <script>
+  const I18N = {
+    es: {
+      doc_title: "Allsports · análisis de negocio",
+      nav_jobs: "Empleo", nav_income: "Ingresos",
+      eyebrow: "Belarús · marketplace deportivo B2B",
+      lede: "Análisis del negocio <strong>Allsports</strong> (ООО «ОЛЛСПОРТС»): qué venden, a quién, cómo ganan y qué <em>no</em> está publicado. No es dueño de gimnasios: es el “ClassPass / Wellhub” belaruso vía abono corporativo + app.",
+      legend_aria: "Leyenda de certeza",
+      leg_ok: "Dato público / documentado",
+      leg_inf: "Inferencia razonable",
+      leg_q: "Desconocido / débil",
+      stat1: '<i class="ep ok">✓</i> Objetos en red (sitio: hasta ~877 VIP)',
+      stat2: '<i class="ep ok">✓</i> Tarifas: Lite → VIP',
+      stat3: '<i class="ep ok">✓</i> Empresas cliente (dato 2021; hoy ?)',
+      stat4: '<i class="ep q">?</i> Facturación / margen no públicos',
+      h_what: "Qué es",
+      what_where: '<i class="ep ok">✓</i> Sitio: <a href="https://www.allsports.by/ru-by">allsports.by</a> · App Android/iOS · Oficina Minsk, ул. Интернациональная 36-2 · Legal: ООО ОЛЛСПОРТС (OLLSPORTS).',
+      what_p1: '<i class="ep ok">✓</i> Un abono (sobre todo <strong>corporativo</strong>) da acceso diario a gimnasios, piscinas, yoga, danza, SPA, etc. en toda Belarús. Regla típica: <strong>1 visita / día</strong>, hasta ~31/mes, vía app + QR en recepción.',
+      what_p2: '<i class="ep inf">~</i> Análogo internacional: ClassPass / Wellhub (Gympass), pero enfocado a beneficios HR en Belarús, no a un club propio.',
+      h_model: "Modelo de negocio",
+      model_where: "Marketplace de dos lados + capa B2B de beneficios.",
+      flow_aria: "Flujo de valor",
+      flow_a_t: "Empresa (paga)",
+      flow_a_b: "HR compra N abonos. Un contrato, una factura. Beneficio para empleados.",
+      flow_b_b: "App, red de objetos, tarifas, soporte, docs. Cobra la suscripción.",
+      flow_c_t: "Club / estudio",
+      flow_c_b: 'Recibe visitas; Allsports le liquida <i class="ep q">?</i> (tarifa/visita no pública).',
+      model_li1: '<i class="ep ok">✓</i> <strong>Ingreso principal:</strong> suscripción recurrente (mensual) que paga la empresa (o a veces el empleado).',
+      model_li2: '<i class="ep ok">✓</i> Canales de venta: <code>sales@</code> (clientes) y <code>suppliers@</code> (objetos partners).',
+      model_li3: '<i class="ep ok">✓</i> Congelar mes siguiente, un contrato para toda la empresa, activación por enlace/app.',
+      model_li4: '<i class="ep inf">~</i> Margen = precio abono − coste de visitas a partners − app/ops. Cuanto más “pasea” el usuario entre locales caros, más tensión de unit economics.',
+      model_callout: '<i class="ep q">?</i> <strong>Ingresos totales:</strong> no hay cifra oficial pública. Un usuario en Onliner (2026) citó <strong>~144 BYN/mes</strong> por una suscripción individual — útil como ancla de orden de magnitud, no como tarifa B2B oficial (esas se cotizan a medida).',
+      h_tiers: "Productos / tarifas",
+      tiers_where: '<i class="ep ok">✓</i> Según <a href="https://www.allsports.by/ru-by/levels">allsports.by/levels</a> (precios no listados).',
+      tier_lite: "77+ objetos<br>solo Minsk<br>25+ tipos",
+      tier_region: "313+ objetos<br>todo el país<br>78+ tipos",
+      tier_classic: "642+ objetos<br>país<br>92+ tipos",
+      tier_premium: "859+<br>+ Premium Plus<br>SPA, tenis…",
+      tier_vip: "877+<br>+ VIP Plus<br>masaje, squash…",
+      h_clients: "Quiénes son los clientes",
+      clients_where: 'Hay <strong>dos</strong> “clientes”: quien paga y quien usa.',
+      pay_h: "Quién paga (B2B)",
+      pay_li1: '<i class="ep ok">✓</i> Departamentos HR / beneficios',
+      pay_li2: '<i class="ep ok">✓</i> ~50% IT históricamente (dev.by 2021): Wargaming, iTechArt, SoftTeco, Vizor Games, LeverX, Innowise…',
+      pay_li3: '<i class="ep ok">✓</i> También no-IT: БелЖД, МНС, Гродненский мясокомбинат, Alfa-Bank…',
+      pay_li4: '<i class="ep ok">✓</i> 100+ empresas (2021) → “más de 200” en el mismo artículo',
+      pay_li5: '<i class="ep q">?</i> Lista y volumen actuales no públicos',
+      use_h: "Quién usa (empleado)",
+      use_li1: '<i class="ep inf">~</i> Oficinistas con beneficio social (ingresos medios–altos)',
+      use_li2: '<i class="ep ok">✓</i> Eligen local en la app; 1 servicio/día',
+      use_li3: '<i class="ep inf">~</i> Valor: variedad + no atarse a un solo gimnasio',
+      use_li4: '<i class="ep ok">✓</i> App Play: 10 000+ descargas (orden de magnitud)',
+      use_li5: '<i class="ep ok">✓</i> También existe uso no solo corporativo (~144 BYN/mes citado)',
+      clients_fit: '<i class="ep inf">~</i> Encaje con tu mapa de ingresos Belarús: el <strong>pagador</strong> es empresa (presupuesto HR); el <strong>usuario</strong> suele ser tramo medios/altos urbanos. No es producto para el decil bajo como comprador directo.',
+      h_partners: "Partners (oferta)",
+      par_li1: '<i class="ep ok">✓</i> Red nacional: 30+ ciudades (comunicación HR); Grodno incluido en la red regional.',
+      par_li2: '<i class="ep ok">✓</i> Popular: gym, fitness, piscina; también squash, karting, SPA, hielo/ski de temporada.',
+      par_li3: '<i class="ep ok">✓</i> Alta de ~5 objetos/semana (dato 2021); hoy siguen ampliando.',
+      par_li4: '<i class="ep q">?</i> Condiciones exactas al club (pago por visita, tope, exclusividad) no públicas.',
+      h_rev: "Ingresos: lo que se puede (y no) decir",
+      th_q: "Pregunta", th_a: "Respuesta",
+      rq1: "¿Facturación anual?", ra1: "No publicada",
+      rq2: "¿Precio B2B por plaza?", ra2: "Cotización a medida (sales)",
+      rq3: "¿Ancla de precio B2C?", ra3: "~144 BYN/mes (un caso Onliner 2026)", rm3: '<i class="ep ok">✓</i> anécdota',
+      rq4: "¿Escala de clientes?", ra4: "Centenas de empresas (200+ en 2021)", rm4: '<i class="ep ok">✓</i> viejo',
+      rq5: "¿Orden de magnitud teórico?", ra5: "Si 5 000 abonos × ~150 BYN × 12 ≈ 9 M BYN/año brutos — solo escenario, no dato", rm5: '<i class="ep q">?</i> especulación',
+      rev_note: "Para saber ingresos reales haría falta: cotización sales, cuentas ООО, o filtraciones. Con lo público solo se reconstruye el <strong>modelo</strong>, no el P&amp;L.",
+      h_swot: "Fortalezas y riesgos",
+      pro_h: "A favor",
+      pro1: "Nicho claro en Belarús; poco sustituto 1:1",
+      pro2: "Recurrente (MRR) y sticky en HR",
+      pro3: "Escala geográfica (Minsk + regiones)",
+      pro4: "Un contrato vs N gimnasios",
+      con_h: "En contra / frágil",
+      con1: "Quejas de app y soporte (reseñas)",
+      con2: "Dependencia de IT/HR budgets",
+      con3: "Unit economics si abusan de locales caros",
+      con4: "Competencia: abono de un solo club + compensación cash",
+      h_why: "Por qué te puede importar",
+      why1: '<i class="ep inf">~</i> Caso de <strong>B2B marketplace</strong> belaruso que monetiza el tramo medios/altos vía empresa.',
+      why2: '<i class="ep inf">~</i> Si piensas WMS / taquillas / vending: el patrón es parecido — <strong>empresa paga, empleado usa</strong>.',
+      why3: '<i class="ep inf">~</i> Allsports no es “robotización”, pero sí automatiza el beneficio deporte (app, QR, un contrato).',
+      source: 'Fuentes: <a href="https://www.allsports.by/ru-by">allsports.by</a> (producto, tarifas, contactos); <a href="https://devby.io/news/allsports">dev.by (2021)</a> — clientes y modelo; <a href="https://hrpremia.by/">HR-премия</a> — ficha partner; <a href="https://sport.onliner.by/2026/11/05/etot-paren-posetil-bolshe-50-minskix-trenazherok-za-polgoda">Onliner (2026)</a> — precio ~144 BYN; Google Play / App Store — app OLLSPORTS. Escenario de facturación = ilustrativo, no dato de la empresa.',
+      link_income: "Ingresos Belarús", link_jobs: "Empleo"
+    },
+    en: {
+      doc_title: "Allsports · business analysis",
+      nav_jobs: "Jobs", nav_income: "Income",
+      eyebrow: "Belarus · B2B sports marketplace",
+      lede: "Business analysis of <strong>Allsports</strong> (ООО «ОЛЛСПОРТС»): what they sell, to whom, how they make money, and what is <em>not</em> published. They do not own gyms: they are the Belarusian “ClassPass / Wellhub” via corporate pass + app.",
+      legend_aria: "Confidence legend",
+      leg_ok: "Public / documented",
+      leg_inf: "Reasonable inference",
+      leg_q: "Unknown / weak",
+      stat1: '<i class="ep ok">✓</i> Venues in network (site: up to ~877 VIP)',
+      stat2: '<i class="ep ok">✓</i> Plans: Lite → VIP',
+      stat3: '<i class="ep ok">✓</i> Client companies (2021 data; today ?)',
+      stat4: '<i class="ep q">?</i> Revenue / margin not public',
+      h_what: "What it is",
+      what_where: '<i class="ep ok">✓</i> Site: <a href="https://www.allsports.by/ru-by">allsports.by</a> · Android/iOS app · Minsk office, Internatsionalnaya 36-2 · Legal: ООО ОЛЛСПОРТС (OLLSPORTS).',
+      what_p1: '<i class="ep ok">✓</i> A pass (mostly <strong>corporate</strong>) gives daily access to gyms, pools, yoga, dance, SPA, etc. across Belarus. Typical rule: <strong>1 visit / day</strong>, up to ~31/month, via app + QR at reception.',
+      what_p2: '<i class="ep inf">~</i> International analog: ClassPass / Wellhub (Gympass), focused on HR benefits in Belarus, not owning a club.',
+      h_model: "Business model",
+      model_where: "Two-sided marketplace + B2B benefits layer.",
+      flow_aria: "Value flow",
+      flow_a_t: "Company (pays)",
+      flow_a_b: "HR buys N passes. One contract, one invoice. Employee benefit.",
+      flow_b_b: "App, venue network, plans, support, docs. Charges the subscription.",
+      flow_c_t: "Club / studio",
+      flow_c_b: 'Receives visits; Allsports settles <i class="ep q">?</i> (per-visit fee not public).',
+      model_li1: '<i class="ep ok">✓</i> <strong>Main revenue:</strong> recurring (monthly) subscription paid by the company (sometimes the employee).',
+      model_li2: '<i class="ep ok">✓</i> Sales channels: <code>sales@</code> (clients) and <code>suppliers@</code> (partner venues).',
+      model_li3: '<i class="ep ok">✓</i> Freeze next month, one contract for the whole company, activation via link/app.',
+      model_li4: '<i class="ep inf">~</i> Margin = pass price − partner visit cost − app/ops. The more users “shop” expensive venues, the more unit-economics pressure.',
+      model_callout: '<i class="ep q">?</i> <strong>Total revenue:</strong> no official public figure. An Onliner user (2026) cited <strong>~144 BYN/mo</strong> for an individual subscription — useful as an order-of-magnitude anchor, not as the official B2B price (those are custom quotes).',
+      h_tiers: "Products / plans",
+      tiers_where: '<i class="ep ok">✓</i> From <a href="https://www.allsports.by/ru-by/levels">allsports.by/levels</a> (prices not listed).',
+      tier_lite: "77+ venues<br>Minsk only<br>25+ types",
+      tier_region: "313+ venues<br>nationwide<br>78+ types",
+      tier_classic: "642+ venues<br>country<br>92+ types",
+      tier_premium: "859+<br>+ Premium Plus<br>SPA, tennis…",
+      tier_vip: "877+<br>+ VIP Plus<br>massage, squash…",
+      h_clients: "Who the customers are",
+      clients_where: 'There are <strong>two</strong> “customers”: who pays and who uses.',
+      pay_h: "Who pays (B2B)",
+      pay_li1: '<i class="ep ok">✓</i> HR / benefits departments',
+      pay_li2: '<i class="ep ok">✓</i> ~50% IT historically (dev.by 2021): Wargaming, iTechArt, SoftTeco, Vizor Games, LeverX, Innowise…',
+      pay_li3: '<i class="ep ok">✓</i> Also non-IT: BelZhD, tax ministry, Grodno meat plant, Alfa-Bank…',
+      pay_li4: '<i class="ep ok">✓</i> 100+ companies (2021) → “over 200” in the same article',
+      pay_li5: '<i class="ep q">?</i> Current list and volume not public',
+      use_h: "Who uses (employee)",
+      use_li1: '<i class="ep inf">~</i> Office workers with a social benefit (middle–high income)',
+      use_li2: '<i class="ep ok">✓</i> Pick a venue in the app; 1 service/day',
+      use_li3: '<i class="ep inf">~</i> Value: variety + not locked to one gym',
+      use_li4: '<i class="ep ok">✓</i> Play Store: 10,000+ downloads (order of magnitude)',
+      use_li5: '<i class="ep ok">✓</i> Non-corporate use also exists (~144 BYN/mo cited)',
+      clients_fit: '<i class="ep inf">~</i> Fit with your Belarus income map: the <strong>payer</strong> is the company (HR budget); the <strong>user</strong> is usually urban middle/high. Not a product for the low decile as direct buyer.',
+      h_partners: "Partners (supply)",
+      par_li1: '<i class="ep ok">✓</i> National network: 30+ cities (HR messaging); Grodno included in the regional network.',
+      par_li2: '<i class="ep ok">✓</i> Popular: gym, fitness, pool; also squash, karting, SPA, seasonal ice/ski.',
+      par_li3: '<i class="ep ok">✓</i> ~5 new venues/week (2021 data); still expanding.',
+      par_li4: '<i class="ep q">?</i> Exact club terms (pay per visit, caps, exclusivity) not public.',
+      h_rev: "Revenue: what can (and cannot) be said",
+      th_q: "Question", th_a: "Answer",
+      rq1: "Annual revenue?", ra1: "Not published",
+      rq2: "B2B price per seat?", ra2: "Custom quote (sales)",
+      rq3: "B2C price anchor?", ra3: "~144 BYN/mo (one Onliner 2026 case)", rm3: '<i class="ep ok">✓</i> anecdote',
+      rq4: "Client scale?", ra4: "Hundreds of companies (200+ in 2021)", rm4: '<i class="ep ok">✓</i> dated',
+      rq5: "Theoretical order of magnitude?", ra5: "If 5,000 passes × ~150 BYN × 12 ≈ 9 M BYN/year gross — scenario only, not data", rm5: '<i class="ep q">?</i> speculation',
+      rev_note: "Real revenue would need: sales quotes, ООО accounts, or leaks. Public data only reconstructs the <strong>model</strong>, not the P&amp;L.",
+      h_swot: "Strengths and risks",
+      pro_h: "Strengths",
+      pro1: "Clear niche in Belarus; few 1:1 substitutes",
+      pro2: "Recurring (MRR) and sticky in HR",
+      pro3: "Geographic scale (Minsk + regions)",
+      pro4: "One contract vs N gyms",
+      con_h: "Risks / fragile",
+      con1: "App and support complaints (reviews)",
+      con2: "Depends on IT/HR budgets",
+      con3: "Unit economics if users overuse expensive venues",
+      con4: "Competition: single-club pass + cash reimbursement",
+      h_why: "Why it may matter to you",
+      why1: '<i class="ep inf">~</i> A Belarusian <strong>B2B marketplace</strong> that monetizes middle/high via the company.',
+      why2: '<i class="ep inf">~</i> If you think WMS / lockers / vending: similar pattern — <strong>company pays, employee uses</strong>.',
+      why3: '<i class="ep inf">~</i> Allsports is not “robotics”, but it does automate the sports benefit (app, QR, one contract).',
+      source: 'Sources: <a href="https://www.allsports.by/ru-by">allsports.by</a> (product, plans, contacts); <a href="https://devby.io/news/allsports">dev.by (2021)</a> — clients and model; <a href="https://hrpremia.by/">HR award</a> — partner page; <a href="https://sport.onliner.by/2026/11/05/etot-paren-posetil-bolshe-50-minskix-trenazherok-za-polgoda">Onliner (2026)</a> — ~144 BYN price; Google Play / App Store — OLLSPORTS app. Revenue scenario = illustrative, not company data.',
+      link_income: "Belarus income", link_jobs: "Jobs"
+    },
+    ru: {
+      doc_title: "Allsports · разбор бизнеса",
+      nav_jobs: "Занятость", nav_income: "Доходы",
+      eyebrow: "Беларусь · B2B спорт-маркетплейс",
+      lede: "Разбор бизнеса <strong>Allsports</strong> (ООО «ОЛЛСПОРТС»): что продают, кому, как зарабатывают и что <em>не</em> опубликовано. Не владеют залами: это белорусский «ClassPass / Wellhub» через корпоративный абонемент + приложение.",
+      legend_aria: "Легенда достоверности",
+      leg_ok: "Публичный / задокументированный",
+      leg_inf: "Разумный вывод",
+      leg_q: "Неизвестно / слабо",
+      stat1: '<i class="ep ok">✓</i> Объектов в сети (сайт: до ~877 VIP)',
+      stat2: '<i class="ep ok">✓</i> Тарифы: Lite → VIP',
+      stat3: '<i class="ep ok">✓</i> Компаний-клиентов (данные 2021; сейчас ?)',
+      stat4: '<i class="ep q">?</i> Выручка / маржа не публичны',
+      h_what: "Что это",
+      what_where: '<i class="ep ok">✓</i> Сайт: <a href="https://www.allsports.by/ru-by">allsports.by</a> · приложение Android/iOS · офис Минск, ул. Интернациональная 36-2 · юрлицо: ООО ОЛЛСПОРТС (OLLSPORTS).',
+      what_p1: '<i class="ep ok">✓</i> Абонемент (в основном <strong>корпоративный</strong>) даёт ежедневный доступ к залам, бассейнам, йоге, танцам, SPA и т.д. по всей Беларуси. Типичное правило: <strong>1 визит / день</strong>, до ~31/мес, через приложение + QR на ресепшене.',
+      what_p2: '<i class="ep inf">~</i> Международный аналог: ClassPass / Wellhub (Gympass), фокус на HR-бенефитах в Беларуси, без собственного клуба.',
+      h_model: "Бизнес-модель",
+      model_where: "Двусторонний маркетплейс + B2B-слой бенефитов.",
+      flow_aria: "Поток ценности",
+      flow_a_t: "Компания (платит)",
+      flow_a_b: "HR покупает N абонементов. Один договор, один счёт. Бенефит сотрудникам.",
+      flow_b_b: "Приложение, сеть объектов, тарифы, поддержка, документы. Берёт плату за подписку.",
+      flow_c_t: "Клуб / студия",
+      flow_c_b: 'Принимает визиты; Allsports рассчитывается <i class="ep q">?</i> (ставка за визит не публична).',
+      model_li1: '<i class="ep ok">✓</i> <strong>Основной доход:</strong> регулярная (месячная) подписка, которую платит компания (иногда сотрудник).',
+      model_li2: '<i class="ep ok">✓</i> Каналы продаж: <code>sales@</code> (клиенты) и <code>suppliers@</code> (партнёрские объекты).',
+      model_li3: '<i class="ep ok">✓</i> Заморозка на следующий месяц, один договор на всю компанию, активация по ссылке/приложению.',
+      model_li4: '<i class="ep inf">~</i> Маржа = цена абонемента − стоимость визитов партнёрам − приложение/ops. Чем чаще пользователь «гуляет» по дорогим объектам, тем сильнее давление на unit economics.',
+      model_callout: '<i class="ep q">?</i> <strong>Общая выручка:</strong> официальной публичной цифры нет. Пользователь Onliner (2026) назвал <strong>~144 BYN/мес</strong> за индивидуальную подписку — якорь порядка величины, не официальный B2B-тариф (те котируются индивидуально).',
+      h_tiers: "Продукты / тарифы",
+      tiers_where: '<i class="ep ok">✓</i> По <a href="https://www.allsports.by/ru-by/levels">allsports.by/levels</a> (цены не указаны).',
+      tier_lite: "77+ объектов<br>только Минск<br>25+ видов",
+      tier_region: "313+ объектов<br>вся страна<br>78+ видов",
+      tier_classic: "642+ объектов<br>страна<br>92+ видов",
+      tier_premium: "859+<br>+ Premium Plus<br>SPA, теннис…",
+      tier_vip: "877+<br>+ VIP Plus<br>массаж, сквош…",
+      h_clients: "Кто клиенты",
+      clients_where: 'Есть <strong>два</strong> «клиента»: кто платит и кто пользуется.',
+      pay_h: "Кто платит (B2B)",
+      pay_li1: '<i class="ep ok">✓</i> HR / отделы бенефитов',
+      pay_li2: '<i class="ep ok">✓</i> ~50% IT исторически (dev.by 2021): Wargaming, iTechArt, SoftTeco, Vizor Games, LeverX, Innowise…',
+      pay_li3: '<i class="ep ok">✓</i> Также не-IT: БелЖД, МНС, Гродненский мясокомбинат, Альфа-Банк…',
+      pay_li4: '<i class="ep ok">✓</i> 100+ компаний (2021) → «более 200» в той же статье',
+      pay_li5: '<i class="ep q">?</i> Текущий список и объём не публичны',
+      use_h: "Кто пользуется (сотрудник)",
+      use_li1: '<i class="ep inf">~</i> Офисные сотрудники с соцпакетом (средние–высокие доходы)',
+      use_li2: '<i class="ep ok">✓</i> Выбирают объект в приложении; 1 услуга/день',
+      use_li3: '<i class="ep inf">~</i> Ценность: разнообразие + не привязка к одному залу',
+      use_li4: '<i class="ep ok">✓</i> Play Store: 10 000+ установок (порядок величины)',
+      use_li5: '<i class="ep ok">✓</i> Есть и не только корпоративное использование (~144 BYN/мес)',
+      clients_fit: '<i class="ep inf">~</i> Связь с картой доходов Беларуси: <strong>плательщик</strong> — компания (бюджет HR); <strong>пользователь</strong> обычно городской средний/высокий. Не продукт для нижнего дециля как прямого покупателя.',
+      h_partners: "Партнёры (предложение)",
+      par_li1: '<i class="ep ok">✓</i> Национальная сеть: 30+ городов (HR-коммуникации); Гродно в региональной сети.',
+      par_li2: '<i class="ep ok">✓</i> Популярно: зал, фитнес, бассейн; также сквош, картинг, SPA, сезонный лёд/лыжи.',
+      par_li3: '<i class="ep ok">✓</i> ~5 новых объектов/неделю (данные 2021); расширение продолжается.',
+      par_li4: '<i class="ep q">?</i> Точные условия клубу (оплата за визит, лимиты, эксклюзив) не публичны.',
+      h_rev: "Выручка: что можно (и нельзя) сказать",
+      th_q: "Вопрос", th_a: "Ответ",
+      rq1: "Годовая выручка?", ra1: "Не опубликована",
+      rq2: "B2B-цена за место?", ra2: "Индивидуальная котировка (sales)",
+      rq3: "Якорь B2C-цены?", ra3: "~144 BYN/мес (один кейс Onliner 2026)", rm3: '<i class="ep ok">✓</i> анекдот',
+      rq4: "Масштаб клиентов?", ra4: "Сотни компаний (200+ в 2021)", rm4: '<i class="ep ok">✓</i> устарело',
+      rq5: "Теоретический порядок величины?", ra5: "Если 5 000 абонементов × ~150 BYN × 12 ≈ 9 млн BYN/год брутто — только сценарий, не данные", rm5: '<i class="ep q">?</i> спекуляция',
+      rev_note: "Реальная выручка потребовала бы: котировок sales, отчётности ООО или утечек. По открытым данным восстанавливается только <strong>модель</strong>, не P&amp;L.",
+      h_swot: "Сильные стороны и риски",
+      pro_h: "Плюсы",
+      pro1: "Ясная ниша в Беларуси; мало 1:1 заменителей",
+      pro2: "Рекуррент (MRR) и sticky в HR",
+      pro3: "География (Минск + регионы)",
+      pro4: "Один договор вместо N залов",
+      con_h: "Минусы / хрупкость",
+      con1: "Жалобы на приложение и поддержку (отзывы)",
+      con2: "Зависимость от IT/HR-бюджетов",
+      con3: "Unit economics при злоупотреблении дорогими объектами",
+      con4: "Конкуренция: абонемент одного клуба + cash-компенсация",
+      h_why: "Почему это может быть важно вам",
+      why1: '<i class="ep inf">~</i> Пример белорусского <strong>B2B-маркетплейса</strong>, монетизирующего средний/высокий сегмент через компанию.',
+      why2: '<i class="ep inf">~</i> Если думаете про WMS / постаматы / вендинг: похожий паттерн — <strong>компания платит, сотрудник пользуется</strong>.',
+      why3: '<i class="ep inf">~</i> Allsports — не «роботизация», но автоматизирует спорт-бенефит (приложение, QR, один договор).',
+      source: 'Источники: <a href="https://www.allsports.by/ru-by">allsports.by</a> (продукт, тарифы, контакты); <a href="https://devby.io/news/allsports">dev.by (2021)</a> — клиенты и модель; <a href="https://hrpremia.by/">HR-премия</a> — карточка партнёра; <a href="https://sport.onliner.by/2026/11/05/etot-paren-posetil-bolshe-50-minskix-trenazherok-za-polgoda">Onliner (2026)</a> — цена ~144 BYN; Google Play / App Store — приложение OLLSPORTS. Сценарий выручки = иллюстрация, не данные компании.',
+      link_income: "Доходы Беларуси", link_jobs: "Занятость"
+    }
+  };
+
+  function applyLang(lang) {
+    const t = I18N[lang] || I18N.es;
+    document.documentElement.lang = lang;
+    document.title = t.doc_title;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key] != null) el.textContent = t[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (t[key] != null) el.innerHTML = t[key];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (t[key] != null) el.setAttribute("aria-label", t[key]);
+    });
+    document.querySelectorAll(".lang button").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+    });
+    try { localStorage.setItem("belarus-ingresos-lang", lang); } catch (_) {}
+  }
+
+  document.querySelectorAll(".lang button").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  let start = "es";
+  try {
+    const saved = localStorage.getItem("belarus-ingresos-lang");
+    if (saved && I18N[saved]) start = saved;
+  } catch (_) {}
+  applyLang(start);
+  </script>
+</body>
+</html>
